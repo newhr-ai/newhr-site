@@ -128,7 +128,7 @@ const consent =
     </div>
 
     <a class="floating-wa" href={whatsappUrl} aria-label={strings[lang].hero.waLabel}>
-      <img src="/icons/whatsapp-glyph-green.svg" alt="" width="46" height="46" />
+      <img src="/icons/whatsapp-glyph-green.svg" alt="" width="38" height="38" />
     </a>
 
     <script is:inline>
@@ -223,11 +223,11 @@ const consent =
   .nh-consent.show { display: flex; }
 
   /* Small WhatsApp button on every page (official glyph file, unmodified). */
-  .floating-wa { position: fixed; right: 18px; bottom: 18px; z-index: 900; width: 46px; height: 46px; border-radius: 50%; background: #0A0A0A; display: block; transition: transform 0.2s ease; }
+  .floating-wa { position: fixed; right: 18px; bottom: 18px; z-index: 900; width: 38px; height: 38px; border-radius: 50%; background: #0A0A0A; display: block; transition: transform 0.2s ease; }
   .floating-wa:hover { transform: translateY(-2px); }
   .floating-wa img { display: block; width: 100%; height: 100%; }
   .nh-consent.show ~ .floating-wa { bottom: 160px; }
-  @media (max-width: 700px) { .floating-wa { right: 12px; bottom: 12px; width: 42px; height: 42px; } .nh-consent.show ~ .floating-wa { bottom: 84px; } }
+  @media (max-width: 700px) { .floating-wa { right: 12px; bottom: 12px; width: 36px; height: 36px; } .nh-consent.show ~ .floating-wa { bottom: 84px; } }
   .nh-consent-text { margin: 0; font-size: 0.82rem; line-height: 1.45; }
   .nh-consent-text a { color: #5DE3D3; white-space: nowrap; }
   .nh-consent-actions { display: flex; gap: 0.5rem; }

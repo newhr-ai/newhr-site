@@ -1,5 +1,5 @@
 ---
-import { strings, whatsappUrl, type Lang } from "../i18n/strings";
+import { strings, type Lang } from "../i18n/strings";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,10 +13,6 @@ const t = strings[lang].hero;
       <p class="kicker">{t.kicker}</p>
       <h1>{t.titleLine1}{" "}<br />{t.titleLine2}</h1>
       <p class="lead">{t.lead}</p>
-      <a href={whatsappUrl} class="wa-btn">
-        <img src="/icons/whatsapp-glyph-green.svg" alt="" width="30" height="30" />
-        <span>{t.wa}</span>
-      </a>
     </div>
   </div>
 </section>
@@ -229,25 +225,8 @@ const t = strings[lang].hero;
     font-weight: 500;
     color: #fff;
     max-width: 600px;
-    margin-bottom: 1.6rem;
+    margin-bottom: 0;
   }
-
-  .wa-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.65rem 1.25rem 0.65rem 0.8rem;
-    background: #0A0A0A;
-    color: #fff;
-    border: 1.5px solid var(--line-strong);
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 700;
-    transition: border-color 0.2s ease;
-  }
-
-  .wa-btn:hover { border-color: var(--accent); }
-  .wa-btn img { display: block; width: 30px; height: 30px; }
 
   @media (max-width: 900px) {
     .hero { padding-block: 5.5rem 2rem; }

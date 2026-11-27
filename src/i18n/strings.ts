@@ -59,9 +59,9 @@ export const strings = {
     nav: {
       services: "Hizmetler",
       servicesMenu: [
-        { label: "Kurumsal eğitim ve workshoplar", href: "#egitim" },
-        { label: "HR AI proje danışmanlığı", href: "#hizmetler" },
-        { label: "Konuşmalar", href: "#hizmetler" },
+        { label: "İK Liderleriyle 1-1 AI Çalışması", href: "#hizmetler" },
+        { label: "Ekip programları ve eğitimler", href: "#egitim" },
+        { label: "Proje danışmanlığı", href: "#hizmetler" },
       ],
       about: "Hakkımızda",
       resources: "Kaynaklar",
@@ -122,7 +122,16 @@ export const strings = {
       items: [
         {
           num: "01",
-          title: "Kurumsal eğitim ve workshoplar",
+          title: "İK Liderleriyle 1-1 AI Çalışması",
+          body: [
+            "Claude, ChatGPT ya da Gemini: hangisini kullanıyorsanız, kendi işiniz üzerinde onda derinleşiyoruz.",
+            "Lider gerçek bir işini getirir: bir sunum, bir rapor ya da bir karar notu.",
+          ],
+        },
+        {
+          num: "02",
+          title: "Ekip programları ve eğitimler",
+          body: ["İK ekibi yapay zekâyı kendi işlerinde kullanmaya başlar."],
           list: [
             "İK İçin Uygulamalı Yapay Zekâ Atölyesi",
             "Yapay Zekâ Dönüşümünde İK’nın Rolü: Önce Kendi İşimizi Dönüştürmek",
@@ -132,19 +141,11 @@ export const strings = {
           ],
         },
         {
-          num: "02",
-          title: "HR AI proje danışmanlığı",
-          quote: "Hayata geçirmek istediğimiz bir HR AI projesi var.",
-          body: [
-            "Projenin kapsamını ve nasıl ilerleyeceğini birlikte netleştiririz. İlk denemeden uygulamaya kadar, İK ihtiyaçları ve projede yer alan ekiplerle çalışırız.",
-          ],
-        },
-        {
           num: "03",
-          title: "Konuşmalar",
-          quote: "İK’da yapay zekâyı ekibimizin gündemine taşımak istiyoruz.",
+          title: "Proje danışmanlığı",
           body: [
-            "İK buluşmaları, liderlik toplantıları ve şirket içi etkinlikler için; yapay zekânın İK’daki kullanım alanlarını ve ortaya çıkardığı soruları somut örneklerle ele alırım.",
+            "Yapay zekânın hangi İK işlerinde kullanılacağını belirliyor, seçilen uygulamaları ekiple birlikte deniyoruz.",
+            "Keşif ve tanı, pilot, uygulama ve ekibe devir.",
           ],
         },
       ],
@@ -289,9 +290,9 @@ export const strings = {
     nav: {
       services: "Services",
       servicesMenu: [
-        { label: "Corporate training and workshops", href: "#egitim" },
-        { label: "HR AI project advisory", href: "#hizmetler" },
-        { label: "Talks", href: "#hizmetler" },
+        { label: "1-1 AI Sessions with HR Leaders", href: "#hizmetler" },
+        { label: "Team programs and training", href: "#egitim" },
+        { label: "Project advisory", href: "#hizmetler" },
       ],
       about: "About",
       resources: "Resources",
@@ -352,7 +353,16 @@ export const strings = {
       items: [
         {
           num: "01",
-          title: "Corporate training and workshops",
+          title: "1-1 AI Sessions with HR Leaders",
+          body: [
+            "Claude, ChatGPT or Gemini: whichever you use, we go deep in it, on your own work.",
+            "The leader brings a real piece of work: a presentation, a report or a decision note.",
+          ],
+        },
+        {
+          num: "02",
+          title: "Team programs and training",
+          body: ["The HR team starts using AI in its own work."],
           list: [
             "Hands-on AI Workshop for HR",
             "HR’s Role in AI Transformation: Start with Our Own Work",
@@ -362,19 +372,11 @@ export const strings = {
           ],
         },
         {
-          num: "02",
-          title: "HR AI project advisory",
-          quote: "We have an HR AI project we want to bring to life.",
-          body: [
-            "We define the project's scope and the way forward together. From the first pilot to rollout, we work with HR's needs and the teams involved in the project.",
-          ],
-        },
-        {
           num: "03",
-          title: "Talks",
-          quote: "We want to put AI in HR on our team's agenda.",
+          title: "Project advisory",
           body: [
-            "For HR meetups, leadership meetings and internal events: I take on where AI is used in HR and the questions it raises, with concrete examples.",
+            "We define which HR tasks AI will be used for and try the selected applications together with the team.",
+            "Discovery and diagnosis, pilot, rollout and handover to the team.",
           ],
         },
       ],

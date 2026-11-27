@@ -17,22 +17,21 @@ const t = strings[lang].services;
 
     <div class="cards">
       {t.items.map((s) => (
-        <article class="card" id={s.num === "01" ? "egitim" : undefined}>
+        <article class="card" id={s.num === "02" ? "egitim" : undefined}>
           <div class="card-head">
             <span class="num">{s.num}</span>
             <h3>{s.title}</h3>
           </div>
-          {"list" in s ? (
+          {"quote" in s && <p class="quote">“{s.quote}”</p>}
+          {"body" in s && (
+            <div class="body">
+              {s.body.map((p) => <p>{p}</p>)}
+            </div>
+          )}
+          {"list" in s && (
             <ul class="tlist">
               {s.list.map((item) => <li>{item}</li>)}
             </ul>
-          ) : (
-            <>
-              <p class="quote">“{s.quote}”</p>
-              <div class="body">
-                {s.body.map((p) => <p>{p}</p>)}
-              </div>
-            </>
           )}
           <div class="card-foot">
             <span class="format">{t.format}</span>
