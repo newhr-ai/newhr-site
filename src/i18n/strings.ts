@@ -123,33 +123,35 @@ export const strings = {
         {
           num: "01",
           title: "İK Liderleriyle 1-1 AI Çalışması",
-          body: [
-            "Claude, ChatGPT ya da Gemini: hangisini kullanıyorsanız, kendi işiniz üzerinde onda derinleşiyoruz.",
-            "Lider gerçek bir işini getirir: bir sunum, bir rapor ya da bir karar notu.",
+          lead: "Claude, ChatGPT ya da Gemini: hangisini kullanıyorsanız, kendi işiniz üzerinde onda derinleşiyoruz.",
+          points: [
+            { t: "Nasıl ilerler", d: "Lider gerçek bir işini getirir: bir sunum, bir rapor ya da bir karar notu." },
+            { t: "Seans sonunda", d: "Üzerinde birlikte çalışılmış bir taslak ve benzer işlerde kullanabileceğiniz bir yöntem." },
+            { t: "Araç ve veri", d: "Kurumun onayladığı araç kullanılır. Hangi verinin kullanılacağı baştan belirlenir." },
           ],
         },
         {
           num: "02",
           title: "Ekip programları ve eğitimler",
-          body: ["İK ekibi yapay zekâyı kendi işlerinde kullanmaya başlar."],
-          list: [
-            "İK İçin Uygulamalı Yapay Zekâ Atölyesi",
-            "Yapay Zekâ Dönüşümünde İK’nın Rolü: Önce Kendi İşimizi Dönüştürmek",
-            "İş Birimleriyle Stratejik Ortaklık: Veriyle Konuşan İK",
-            "Paydaş Yönetimi ve Etkileme",
-            "İhtiyacınıza Özel Eğitim Tasarımı",
+          lead: "İK ekibi yapay zekâyı kendi işlerinde kullanmaya başlar.",
+          points: [
+            { t: "Farkındalıktan Uygulamaya", d: "İK ekibinin tamamı için. Katılımcılar kendi İK işlerinde istem yazmayı, çıktıları kontrol etmeyi ve yapay zekâ asistanları hazırlamayı uygular." },
+            { t: "İK'nın AI Dönüşümündeki Rolü", d: "Yönetim ekibi için. Kullanım alanları, pilot seçimi ve risk çerçevesi belirlenir." },
+            { t: "İK yetkinlik programları", d: "Paydaş Yönetimi ve Etki, Veriyle Konuşan İK, HR Metrics ve People Analytics." },
+            { t: "İhtiyaca göre tasarım", d: "Tek bir İK fonksiyonu için, kurumun kendi araçları ve süreçleriyle tasarlanır." },
           ],
         },
         {
           num: "03",
           title: "Proje danışmanlığı",
-          body: [
-            "Yapay zekânın hangi İK işlerinde kullanılacağını belirliyor, seçilen uygulamaları ekiple birlikte deniyoruz.",
-            "Keşif ve tanı, pilot, uygulama ve ekibe devir.",
+          lead: "Yapay zekânın hangi İK işlerinde kullanılacağını belirliyor, seçilen uygulamaları ekiple birlikte deniyoruz.",
+          points: [
+            { t: "Keşif ve tanı", d: "Hangi araçlar açık, ekip ne kadar kullanıyor, en çok zaman hangi işlere gidiyor?" },
+            { t: "Pilot", d: "Seçilen bir iki kullanım alanı ekiple birlikte uygulamaya alınır." },
+            { t: "Uygulama ve ekibe devir", d: "Yaygınlaştırma planı, sorumlular ve çalışma düzeni belirlenir." },
           ],
         },
       ],
-      format: "Online veya yerinde · Türkçe veya İngilizce",
       cardCta: "İletişime geçin →",
       caption:
         "Fiyat ve süre, ekip büyüklüğü ve kapsama göre kısa bir görüşme sonrasında paylaşılır.",
@@ -354,33 +356,35 @@ export const strings = {
         {
           num: "01",
           title: "1-1 AI Sessions with HR Leaders",
-          body: [
-            "Claude, ChatGPT or Gemini: whichever you use, we go deep in it, on your own work.",
-            "The leader brings a real piece of work: a presentation, a report or a decision note.",
+          lead: "Claude, ChatGPT or Gemini: whichever you use, we go deep in it, on your own work.",
+          points: [
+            { t: "How it works", d: "The leader brings a real piece of work: a presentation, a report or a decision note." },
+            { t: "After the session", d: "A draft we worked on together and a method you can reuse on similar work." },
+            { t: "Tools and data", d: "We use the tool your organisation has approved. Which data may be used is agreed at the start." },
           ],
         },
         {
           num: "02",
           title: "Team programs and training",
-          body: ["The HR team starts using AI in its own work."],
-          list: [
-            "Hands-on AI Workshop for HR",
-            "HR’s Role in AI Transformation: Start with Our Own Work",
-            "Strategic Partnership with the Business: HR That Speaks with Data",
-            "Stakeholder Management and Influence",
-            "Training Designed Around Your Needs",
+          lead: "The HR team starts using AI in its own work.",
+          points: [
+            { t: "From Awareness to Practice", d: "For the whole HR team. Participants practise writing prompts, checking outputs and setting up AI assistants on their own HR work." },
+            { t: "HR's Role in AI Transformation", d: "For the HR leadership team. Use cases, pilot selection and a risk framework are defined." },
+            { t: "HR capability programs", d: "Stakeholder Management and Influence, HR That Speaks with Data, HR Metrics and People Analytics." },
+            { t: "Designed around your needs", d: "Built for a single HR function, with the organisation's own tools and processes." },
           ],
         },
         {
           num: "03",
           title: "Project advisory",
-          body: [
-            "We define which HR tasks AI will be used for and try the selected applications together with the team.",
-            "Discovery and diagnosis, pilot, rollout and handover to the team.",
+          lead: "We define which HR tasks AI will be used for and try the selected applications together with the team.",
+          points: [
+            { t: "Discovery and diagnosis", d: "Which tools are available, how much does the team use them, where does most of the time go?" },
+            { t: "Pilot", d: "One or two selected use cases are put into practice together with the team." },
+            { t: "Rollout and handover", d: "The rollout plan, owners and ways of working are defined." },
           ],
         },
       ],
-      format: "Online or on-site · Turkish or English",
       cardCta: "Get in touch →",
       caption:
         "Pricing and duration are shared after a short call, based on team size and scope.",
