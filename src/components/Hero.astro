@@ -19,7 +19,8 @@ const t = strings[lang].hero;
 
 <script is:inline>
   // Hero animation: "Gürültüden sinyale". A depth-of-field field of points starts
-  // as a scattered cloud and settles, once, into an ordered, slowly moving surface.
+  // as a scattered cloud and settles, once, into a large, slowly turning dotted
+  // sphere that rises from the foot of the hero.
   // Canvas 2D, no libraries. Runs only while the hero is on screen.
   (function () {
     "use strict";
@@ -31,11 +32,9 @@ const t = strings[lang].hero;
       orderStart: 1.8, orderEnd: 5.6,   // band becomes the ordered surface
       calmStart: 5.0, calmEnd: 7.5,     // surface sharpens and steadies
       calmAmount: 0.7,
-      drift: 0.55, driftAmp: 0.17, wave: 0.42, waveAmp: 0.15, yaw: 0.05,
+      drift: 0.55, driftAmp: 0.17, wave: 0.42, yaw: 0.05,
       pulseEvery: 7.5,                  // seconds between teal rings
-      // The form the cloud settles into: "surface" (wave field), "sphere" (dotted globe
-      // rising from the foot of the hero) or "disc" (slowly turning spiral disc).
-      shape: "sphere"
+      sphereRadius: 1.55, sphereRadiusMobile: 2.5, spin: 0.07
     };
     var hero = document.querySelector("[data-hero]");
     var canvas = hero && hero.querySelector("[data-hero-canvas]");
@@ -61,36 +60,21 @@ const t = strings[lang].hero;
     function build() {
       N = S.mobile ? CONFIG.countMobile : CONFIG.countDesktop;
       var spanX = clamp((S.w / S.h) * 1.35, 1.15, 3.0), spanZ = 1.9;
-      var cols = Math.round(Math.sqrt(N * spanX / spanZ)), rows = Math.ceil(N / cols);
-      N = cols * rows;
-      P = { cx: new Float32Array(N), cy: new Float32Array(N), cz: new Float32Array(N), sx: new Float32Array(N), sz: new Float32Array(N),
+      P = { cx: new Float32Array(N), cy: new Float32Array(N), cz: new Float32Array(N),
             ph: new Float32Array(N), f1: new Float32Array(N), f2: new Float32Array(N), st: new Float32Array(N), rad: new Float32Array(N), size: new Float32Array(N),
-            a1: new Float32Array(N), a2: new Float32Array(N), r1: new Float32Array(N) };
-      var i = 0;
-      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++, i++) {
-        P.sx[i] = ((cols > 1 ? c / (cols - 1) : 0.5) - 0.5) * 2 * spanX;
-        P.sz[i] = ((rows > 1 ? r / (rows - 1) : 0.5) - 0.5) * 2 * spanZ;
+            a1: new Float32Array(N), a2: new Float32Array(N) };
+      for (var i = 0; i < N; i++) {
         P.cx[i] = (hash(i * 1.31 + 1) - 0.5) * 2 * spanX * 1.15;
         P.cy[i] = (hash(i * 2.17 + 2) - 0.5) * 2 * 0.95;
         P.cz[i] = (hash(i * 3.03 + 3) - 0.5) * 2 * spanZ * 1.05;
         P.ph[i] = hash(i * 4.7 + 4) * 6.283;
         P.f1[i] = 0.35 + hash(i * 5.9 + 5) * 0.75;
         P.f2[i] = 0.3 + hash(i * 6.1 + 6) * 0.8;
-        var rd = Math.sqrt(P.sx[i] * P.sx[i] / (spanX * spanX) + P.sz[i] * P.sz[i] / (spanZ * spanZ)) / 1.4142;
-        if (CONFIG.shape === "sphere") {
-          // even spread of points over a sphere (golden-angle spiral)
-          P.a1[i] = Math.acos(1 - 2 * (i + 0.5) / N);       // polar angle
-          P.a2[i] = 2.39996323 * i;                          // azimuth
-          rd = P.a1[i] / Math.PI;
-        } else if (CONFIG.shape === "disc") {
-          var q = hash(i * 9.7 + 9);
-          P.r1[i] = 0.28 + Math.pow(q, 0.75) * 1.45;         // radius, denser towards the centre
-          P.a2[i] = hash(i * 10.3 + 10) * 6.283 + P.r1[i] * 2.4;   // angle with a spiral twist
-          P.a1[i] = (hash(i * 11.1 + 11) - 0.5) * 0.07 * (0.4 + P.r1[i]);   // thin vertical scatter
-          rd = (P.r1[i] - 0.28) / 1.45;
-        }
-        P.rad[i] = rd;
-        P.st[i] = clamp(rd * 0.75 + hash(i * 7.3 + 7) * 0.25, 0, 1);
+        // even spread of points over a sphere (golden-angle spiral)
+        P.a1[i] = Math.acos(1 - 2 * (i + 0.5) / N);       // polar angle
+        P.a2[i] = 2.39996323 * i;                          // azimuth
+        P.rad[i] = P.a1[i] / Math.PI;                      // 0 top .. 1 bottom
+        P.st[i] = clamp(P.rad[i] * 0.75 + hash(i * 7.3 + 7) * 0.25, 0, 1);   // the top settles first
         P.size[i] = 0.75 + hash(i * 8.9 + 8) * 0.7;
       }
     }
@@ -105,15 +89,12 @@ const t = strings[lang].hero;
       var band = smooth(c.bandStart, c.bandEnd, T), order = smooth(c.orderStart, c.orderEnd, T);
       var calm = smooth(c.calmStart, c.calmEnd, T) * c.calmAmount;
       var yaw = Math.sin(t * c.yaw) * 0.2 * (1 - calm * 0.5);
-      var shape = c.shape, isSurf = shape === "surface";
-      var pitchTo = shape === "sphere" ? 0.16 : shape === "disc" ? 0.4 : 0.5;
-      var pitch = lerp(0.1, pitchTo, Math.max(order, band * 0.55));
+      var pitch = lerp(0.1, 0.16, Math.max(order, band * 0.55));
       var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       var f = Math.min(w, h) * (S.mobile ? 1.0 : 1.3);
-      var oyTo = shape === "sphere" ? (S.mobile ? 0.99 : 1.06) : shape === "disc" ? 0.72 : (S.mobile ? 0.76 : 0.74);
-      var ox = w * 0.5, oy = h * lerp(0.5, oyTo, band);
-      var sphereR = S.mobile ? 2.5 : 1.55, spin = t * 0.07;
-      var D = c.focal, amp = c.waveAmp * lerp(1, 0.45, calm), wt = t * c.wave, drift = c.driftAmp, dt = t * c.drift;
+      var ox = w * 0.5, oy = h * lerp(0.5, S.mobile ? 0.99 : 1.06, band);
+      var sphereR = S.mobile ? c.sphereRadiusMobile : c.sphereRadius, spin = t * c.spin;
+      var D = c.focal, wt = t * c.wave, drift = c.driftAmp, dt = t * c.drift;
       var pulseR = (((t - c.calmEnd) / c.pulseEvery) % 1) * 1.6 - 0.15, pulseOn = smooth(c.calmStart, c.calmEnd, T);
       if (reduced.matches) pulseOn = 0;
       var m0 = h * 0.42, m1 = h * 0.66;
@@ -121,26 +102,15 @@ const t = strings[lang].hero;
       for (var i = 0; i < N; i++) {
         var ph = P.ph[i], st = P.st[i];
         var oi = clamp(order * 1.45 - st * 0.45, 0, 1);
-        var bi = clamp(band * 1.3 - st * 0.3, 0, 1); bi = bi * bi * (3 - 2 * bi);
         var oxz = oi * oi * (3 - 2 * oi), loose = 1 - oi;
         var cx = P.cx[i] + Math.sin(dt * P.f1[i] + ph) * drift + Math.sin(dt * 0.37 + ph * 2.1) * drift * 0.6;
         var cy = P.cy[i] + Math.cos(dt * P.f2[i] + ph * 1.3) * drift * 0.8;
         var cz = P.cz[i] + Math.sin(dt * P.f2[i] * 0.8 + ph * 0.7) * drift;
-        var sx, sy, sz;
-        if (isSurf) {
-          sx = P.sx[i]; sz = P.sz[i];
-          sy = amp * (Math.sin(sx * 2.1 + wt) * 0.6 + Math.sin(sz * 2.7 - wt * 0.8 + sx * 0.6) * 0.4);
-        } else if (shape === "sphere") {
-          var sr = sphereR * (1 + 0.012 * Math.sin(wt * 1.3 + P.a1[i] * 6)), sn = Math.sin(P.a1[i]);
-          sx = sr * sn * Math.cos(P.a2[i] + spin); sy = sr * Math.cos(P.a1[i]); sz = sr * sn * Math.sin(P.a2[i] + spin);
-        } else {
-          var dr = P.r1[i], da = P.a2[i] + t * 0.11 / (0.35 + dr);     // inner points turn faster
-          sx = dr * Math.cos(da); sz = dr * Math.sin(da); sy = P.a1[i] + amp * 0.25 * Math.sin(dr * 5 - wt * 1.5);
-        }
+        var sr = sphereR * (1 + 0.012 * Math.sin(wt * 1.3 + P.a1[i] * 6)), sn = Math.sin(P.a1[i]);
+        var sx = sr * sn * Math.cos(P.a2[i] + spin), sy = sr * Math.cos(P.a1[i]), sz = sr * sn * Math.sin(P.a2[i] + spin);
         var jit = loose * 0.09;
-        var by = isSurf ? bi : oxz;
         var x = lerp(cx, sx, oxz) + Math.sin(dt * 2.3 + ph) * jit;
-        var y = lerp(cy, sy + (isSurf ? (P.cy[i] * 0.16 + Math.cos(dt * 1.7 + ph) * 0.05) * loose : 0), by) + Math.cos(dt * 2.9 + ph * 1.7) * jit;
+        var y = lerp(cy, sy, oxz) + Math.cos(dt * 2.9 + ph * 1.7) * jit;
         var z = lerp(cz, sz, oxz);
 
         var tint = 0;
@@ -152,11 +122,12 @@ const t = strings[lang].hero;
         var sc = f / zc, px = ox + x1 * sc, py = oy - y1 * sc;
         if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
 
-        var blur = Math.abs(zc - D) * (isSurf ? 1 : 0.55);
+        var blur = Math.abs(zc - D) * 0.55;
         var rad = P.size[i] * (1 + blur * lerp(2.6, 1.3, calm)) * sc / f * 3.1;
         var a = (0.8 - loose * 0.28) / (1 + blur * blur * lerp(4.5, 1.8, calm)) * (1 + tint * 1.3);
         // keep the text zone quiet: the cloud is dim behind the headline, the surface lives below it
-        if (shape === "sphere" && zc > D) a *= lerp(1, 0.32, smooth(0, 1.2, zc - D) * oxz);
+        // the far side is fainter, so the sphere reads as a solid form
+        if (zc > D) a *= lerp(1, 0.32, smooth(0, 1.2, zc - D) * oxz);
         var mz = smooth(m0, m1, py);
         a *= lerp(0.3 + 0.7 * mz, 0.06 + 0.94 * mz, band);
         if (a > 1) a = 1;
@@ -202,12 +173,6 @@ const t = strings[lang].hero;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (e) { S.seen = e[0].isIntersecting; start(); }, { threshold: 0.01 }).observe(hero);
     }
-    // Preview hook: lets the preview page switch the form and replay the settling.
-    window.addEventListener("nh-hero-shape", function (e) {
-      var v = e.detail;
-      if (v !== "surface" && v !== "sphere" && v !== "disc") return;
-      CONFIG.shape = v; S.t = 0; build(); draw(); start();
-    });
     function init() { lastW = window.innerWidth; resize(); start(); }
     if (document.readyState === "complete") init(); else window.addEventListener("load", init);
   })();
