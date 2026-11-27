@@ -158,7 +158,7 @@ export const strings = {
     },
     about: {
       eyebrow: "Hakkımızda",
-      heading: "Her gelişmeyi takip etmek zorunda değilsiniz.",
+      heading: "Yapay zekâya İK merceğinden bakıyorum.",
       body: [
         "İK’nın günlük temposunda yeni yapay zekâ araçlarını takip etmek, denemek ve hangisinin işinize yarayacağını anlamak için zaman bulmak kolay değil. Ben odağımı buna ayırıyorum. Araçları İK senaryolarında deniyor, öğrendiklerimi süzerek paylaşıyor ve işe yarayanları ekibinizin ihtiyaçlarına birlikte uyarlıyoruz.",
         "15 yılı aşkın İK kariyerimde TEB’de yetenek yönetimi, eğitim, İK projeleri ve İK iş ortaklığı alanlarında çalıştım. Bank of China Türkiye ve ColendiBank’ta İK fonksiyonlarını sıfırdan kurdum ve yönettim. Bugün bu deneyimle İK ekiplerinin yapay zekâyı kendi işlerinde kullanmasına destek oluyorum.",
@@ -171,7 +171,7 @@ export const strings = {
       stat2: "2 banka",
       stat2Label: "Sıfırdan kurulan ve yönetilen İK fonksiyonu",
       postsLink: "LinkedIn yazılarım ↗",
-      newsletterLink: "Bültenim ↗",
+      newsletterLink: "Bültenim: İK'da yapay zekâ ↗",
     },
     contact: {
       eyebrow: "İletişim",
@@ -391,7 +391,7 @@ export const strings = {
     },
     about: {
       eyebrow: "About",
-      heading: "You don't have to follow every development.",
+      heading: "I look at AI through an HR lens.",
       body: [
         "In the daily pace of HR, it is hard to find the time to follow new AI tools, try them and work out which ones will actually help. I make that my focus. I test the tools on HR scenarios, distil what I learn, and together we adapt what works to your team's needs.",
         "In more than 15 years in HR, I worked at TEB in talent management, training, HR projects and HR business partnering. At Bank of China Türkiye and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
@@ -404,7 +404,7 @@ export const strings = {
       stat2: "2 banks",
       stat2Label: "HR functions built from scratch and led",
       postsLink: "My LinkedIn posts ↗",
-      newsletterLink: "My newsletter ↗",
+      newsletterLink: "My newsletter: AI in HR ↗",
     },
     contact: {
       eyebrow: "Contact",
