@@ -15,6 +15,9 @@ export const mailto = (lang: Lang, subject?: string) => {
 
 // Discovery call CTA (hero + nav). Decision 5 Oct 2026: no scheduler, mailto with a
 // pre-filled subject and body so the first reply already carries the basics.
+// WhatsApp line set up on 24 Nov 2026. Used by the hero button and the floating button.
+export const whatsappUrl = "https://wa.me/33659834422";
+
 export const discoveryMailto = (lang: Lang) => {
   const subject = lang === "tr" ? "Keşif görüşmesi talebi" : "Discovery call request";
   const body =
@@ -67,6 +70,9 @@ export const strings = {
       close: "Kapat",
     },
     hero: {
+      kicker: "Gürültüden sinyale.",
+      wa: "WhatsApp'tan yazın",
+      waLabel: "WhatsApp ile yazın",
       titleLine1: "Yapay zekâyı İK'nın gündeminden",
       titleLine2: "işine taşıyoruz.",
       lead: "İK ekiplerinin yapay zekâ dönüşümünü kendi süreçleri üzerinde yapılandırıyor, hızlandırıyor ve iş sonucuna bağlıyoruz.",
@@ -294,6 +300,9 @@ export const strings = {
       close: "Close",
     },
     hero: {
+      kicker: "From noise to signal.",
+      wa: "Message us on WhatsApp",
+      waLabel: "Message us on WhatsApp",
       titleLine1: "We move AI from HR's agenda",
       titleLine2: "into HR's work.",
       lead: "We structure, accelerate and connect HR teams' AI transformation to business results, working on their own processes.",

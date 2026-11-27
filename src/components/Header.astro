@@ -1,5 +1,5 @@
 ---
-import { strings, discoveryMailto, type Lang } from "../i18n/strings";
+import { strings, type Lang } from "../i18n/strings";
 
 interface Props {
   lang?: Lang;
@@ -32,7 +32,6 @@ const logo = "/logos/newhrai-logo_for-dark-bg.svg";
     </nav>
 
     <div class="nav-right">
-      <a href={discoveryMailto(lang)} class="nav-cta">{t.cta}</a>
       <nav class="lang-toggle" aria-label="language">
         <a href={trHref} data-lang="tr" aria-current={lang === "tr" ? "true" : "false"}>TR</a>
         <a href={enHref} data-lang="en" aria-current={lang === "en" ? "true" : "false"}>EN</a>
@@ -134,36 +133,34 @@ const logo = "/logos/newhrai-logo_for-dark-bg.svg";
     gap: 0.9rem;
   }
 
-  .nav-cta {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.65rem 1.05rem;
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  .lang-toggle {
-    display: flex;
-    border: 1.5px solid var(--line-strong);
-  }
+  .lang-toggle { display: flex; align-items: center; gap: 0.2rem; }
 
   .lang-toggle a {
-    padding: 0.42rem 0.7rem;
+    position: relative;
+    padding: 0.5rem 0.55rem 0.5rem 1.1rem;
     text-decoration: none;
     color: var(--fg);
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-size: 0.82rem;
+    font-weight: 400;
   }
 
-  .lang-toggle a[aria-current="true"] {
-    background: var(--fg);
-    color: var(--bg);
+  .lang-toggle a::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 0.25s ease;
   }
+
+  .lang-toggle a[aria-current="true"] { font-weight: 700; }
+  .lang-toggle a[aria-current="true"]::before { transform: scale(1); }
+  .lang-toggle a:hover { color: var(--accent-text); }
 
   .burger {
     display: none;
@@ -205,14 +202,11 @@ const logo = "/logos/newhrai-logo_for-dark-bg.svg";
       justify-content: space-between;
     }
     .burger { display: inline-block; }
-    .nav-cta { padding: 0.55rem 0.8rem; font-size: 0.78rem; }
     .nav-right { gap: 0.5rem; }
-    .lang-toggle a { padding: 0.4rem 0.55rem; }
   }
 
   @media (max-width: 400px) {
     .nav-logo img { height: 22px; }
-    .nav-cta { padding: 0.5rem 0.65rem; font-size: 0.72rem; }
     .burger { padding: 0.4rem 0.55rem; font-size: 0.72rem; }
   }
 </style>

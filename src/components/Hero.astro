@@ -1,45 +1,219 @@
 ---
-import { strings, discoveryMailto, type Lang } from "../i18n/strings";
+import { strings, whatsappUrl, type Lang } from "../i18n/strings";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = strings[lang].hero;
 ---
 
-<section class="hero">
+<section class="hero" data-hero>
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-text">
+      <p class="kicker">{t.kicker}</p>
       <h1>{t.titleLine1}{" "}<br />{t.titleLine2}</h1>
       <p class="lead">{t.lead}</p>
-      <a href={discoveryMailto(lang)} class="btn">{t.cta}</a>
-      <p class="cta-note">{t.ctaNote}</p>
+      <a href={whatsappUrl} class="wa-btn">
+        <img src="/icons/whatsapp-glyph-green.svg" alt="" width="30" height="30" />
+        <span>{t.wa}</span>
+      </a>
     </div>
-
-    <nav class="deck" aria-label={t.cardsLabel}>
-      {t.cards.map((c) => (
-        <a href="#hizmetler">
-          <img src={c.img} alt="" width="1200" height="900" loading="eager" decoding="async" />
-          <span>{c.title} <i>{c.num}</i></span>
-        </a>
-      ))}
-    </nav>
   </div>
 </section>
+
+<script is:inline>
+  // Hero animation: "Gürültüden sinyale". A depth-of-field field of points starts
+  // as a scattered cloud and settles, once, into an ordered, slowly moving surface.
+  // Canvas 2D, no libraries. Runs only while the hero is on screen.
+  (function () {
+    "use strict";
+    var CONFIG = {
+      countDesktop: 5200, countMobile: 2400,
+      focal: 3.4,
+      // seconds after load
+      bandStart: 0.6, bandEnd: 2.6,     // cloud flattens into a restless band
+      orderStart: 1.8, orderEnd: 5.6,   // band becomes the ordered surface
+      calmStart: 5.0, calmEnd: 7.5,     // surface sharpens and steadies
+      calmAmount: 0.7,
+      drift: 0.55, driftAmp: 0.17, wave: 0.42, waveAmp: 0.15, yaw: 0.05,
+      pulseEvery: 7.5                   // seconds between teal rings
+    };
+    var hero = document.querySelector("[data-hero]");
+    var canvas = hero && hero.querySelector("[data-hero-canvas]");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d", { alpha: false });
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var S = { w: 1, h: 1, dpr: 1, mobile: false, t: 0, last: 0, raf: null, tab: !document.hidden, seen: true };
+    var N = 0, P = null;
+
+    function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smooth(e0, e1, x) { var t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+    function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    function sprite(col) {
+      var s = 64, c = document.createElement("canvas"); c.width = s; c.height = s;
+      var g = c.getContext("2d"), gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      gr.addColorStop(0, "rgba(" + col + ",0.9)"); gr.addColorStop(0.35, "rgba(" + col + ",0.38)");
+      gr.addColorStop(0.7, "rgba(" + col + ",0.09)"); gr.addColorStop(1, "rgba(" + col + ",0)");
+      g.fillStyle = gr; g.fillRect(0, 0, s, s); return c;
+    }
+    var SPR_W = sprite("255,255,255"), SPR_T = sprite("93,227,211");
+
+    function build() {
+      N = S.mobile ? CONFIG.countMobile : CONFIG.countDesktop;
+      var spanX = clamp((S.w / S.h) * 1.35, 1.15, 3.0), spanZ = 1.9;
+      var cols = Math.round(Math.sqrt(N * spanX / spanZ)), rows = Math.ceil(N / cols);
+      N = cols * rows;
+      P = { cx: new Float32Array(N), cy: new Float32Array(N), cz: new Float32Array(N), sx: new Float32Array(N), sz: new Float32Array(N),
+            ph: new Float32Array(N), f1: new Float32Array(N), f2: new Float32Array(N), st: new Float32Array(N), rad: new Float32Array(N), size: new Float32Array(N) };
+      var i = 0;
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++, i++) {
+        P.sx[i] = ((cols > 1 ? c / (cols - 1) : 0.5) - 0.5) * 2 * spanX;
+        P.sz[i] = ((rows > 1 ? r / (rows - 1) : 0.5) - 0.5) * 2 * spanZ;
+        P.cx[i] = (hash(i * 1.31 + 1) - 0.5) * 2 * spanX * 1.15;
+        P.cy[i] = (hash(i * 2.17 + 2) - 0.5) * 2 * 0.95;
+        P.cz[i] = (hash(i * 3.03 + 3) - 0.5) * 2 * spanZ * 1.05;
+        P.ph[i] = hash(i * 4.7 + 4) * 6.283;
+        P.f1[i] = 0.35 + hash(i * 5.9 + 5) * 0.75;
+        P.f2[i] = 0.3 + hash(i * 6.1 + 6) * 0.8;
+        var rd = Math.sqrt(P.sx[i] * P.sx[i] / (spanX * spanX) + P.sz[i] * P.sz[i] / (spanZ * spanZ)) / 1.4142;
+        P.rad[i] = rd;
+        P.st[i] = clamp(rd * 0.75 + hash(i * 7.3 + 7) * 0.25, 0, 1);
+        P.size[i] = 0.75 + hash(i * 8.9 + 8) * 0.7;
+      }
+    }
+
+    function draw() {
+      var c = CONFIG, w = S.w, h = S.h, t = S.t;
+      var T = reduced.matches ? 999 : t;
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      ctx.fillStyle = "#0A0A0A"; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+
+      var band = smooth(c.bandStart, c.bandEnd, T), order = smooth(c.orderStart, c.orderEnd, T);
+      var calm = smooth(c.calmStart, c.calmEnd, T) * c.calmAmount;
+      var yaw = Math.sin(t * c.yaw) * 0.2 * (1 - calm * 0.5);
+      var pitch = lerp(0.1, 0.5, Math.max(order, band * 0.55));
+      var cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var f = Math.min(w, h) * (S.mobile ? 1.0 : 1.3);
+      var ox = w * 0.5, oy = h * lerp(0.5, S.mobile ? 0.76 : 0.74, band);
+      var D = c.focal, amp = c.waveAmp * lerp(1, 0.45, calm), wt = t * c.wave, drift = c.driftAmp, dt = t * c.drift;
+      var pulseR = (((t - c.calmEnd) / c.pulseEvery) % 1) * 1.6 - 0.15, pulseOn = smooth(c.calmStart, c.calmEnd, T);
+      if (reduced.matches) pulseOn = 0;
+      var m0 = h * 0.42, m1 = h * 0.66;
+
+      for (var i = 0; i < N; i++) {
+        var ph = P.ph[i], st = P.st[i];
+        var oi = clamp(order * 1.45 - st * 0.45, 0, 1);
+        var bi = clamp(band * 1.3 - st * 0.3, 0, 1); bi = bi * bi * (3 - 2 * bi);
+        var oxz = oi * oi * (3 - 2 * oi), loose = 1 - oi;
+        var cx = P.cx[i] + Math.sin(dt * P.f1[i] + ph) * drift + Math.sin(dt * 0.37 + ph * 2.1) * drift * 0.6;
+        var cy = P.cy[i] + Math.cos(dt * P.f2[i] + ph * 1.3) * drift * 0.8;
+        var cz = P.cz[i] + Math.sin(dt * P.f2[i] * 0.8 + ph * 0.7) * drift;
+        var sx = P.sx[i], sz = P.sz[i];
+        var sy = amp * (Math.sin(sx * 2.1 + wt) * 0.6 + Math.sin(sz * 2.7 - wt * 0.8 + sx * 0.6) * 0.4);
+        var jit = loose * 0.09;
+        var x = lerp(cx, sx, oxz) + Math.sin(dt * 2.3 + ph) * jit;
+        var y = lerp(cy, sy + (P.cy[i] * 0.16 + Math.cos(dt * 1.7 + ph) * 0.05) * loose, bi) + Math.cos(dt * 2.9 + ph * 1.7) * jit;
+        var z = lerp(cz, sz, oxz);
+
+        var tint = 0;
+        if (pulseOn > 0.01) { var d = Math.abs(P.rad[i] - pulseR); if (d < 0.09) { tint = (1 - d / 0.09) * pulseOn; y += tint * 0.035; } }
+
+        var x1 = x * cyw - z * syw, z1 = x * syw + z * cyw;
+        var y1 = y * cp - z1 * sp, zc = y * sp + z1 * cp + D;
+        if (zc < 0.6) continue;
+        var sc = f / zc, px = ox + x1 * sc, py = oy - y1 * sc;
+        if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
+
+        var blur = Math.abs(zc - D);
+        var rad = P.size[i] * (1 + blur * lerp(2.6, 1.3, calm)) * sc / f * 3.1;
+        var a = (0.8 - loose * 0.28) / (1 + blur * blur * lerp(4.5, 1.8, calm)) * (1 + tint * 1.3);
+        // keep the text zone quiet: the cloud is dim behind the headline, the surface lives below it
+        var mz = smooth(m0, m1, py);
+        a *= lerp(0.3 + 0.7 * mz, 0.06 + 0.94 * mz, band);
+        if (a > 1) a = 1;
+        if (a < 0.02) continue;
+
+        if (rad < 1.25) {
+          var q = rad * 1.7;
+          ctx.fillStyle = tint > 0.5 ? "#5DE3D3" : "#FFFFFF";
+          ctx.globalAlpha = a;
+          ctx.fillRect(px - q * 0.5, py - q * 0.5, q, q);
+        } else {
+          var rr = rad * 2.1;
+          if (tint < 0.98) { ctx.globalAlpha = a * (1 - tint); ctx.drawImage(SPR_W, px - rr, py - rr, rr * 2, rr * 2); }
+          if (tint > 0.02) { ctx.globalAlpha = a * tint; ctx.drawImage(SPR_T, px - rr, py - rr, rr * 2, rr * 2); }
+        }
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    }
+
+    function tick(now) {
+      if (!S.tab || !S.seen || reduced.matches) { S.raf = null; return; }
+      var dt = Math.min(now - S.last, 50) / 1000; S.last = now; S.t += dt;
+      draw();
+      S.raf = requestAnimationFrame(tick);
+    }
+    function start() {
+      if (reduced.matches) { draw(); return; }
+      if (S.raf === null && S.tab && S.seen) { S.last = performance.now(); S.raf = requestAnimationFrame(tick); }
+    }
+    var lastW = 0;
+    function resize() {
+      S.mobile = window.innerWidth <= 820;
+      var r = canvas.getBoundingClientRect();
+      S.w = Math.max(1, Math.round(r.width)); S.h = Math.max(1, Math.round(r.height));
+      S.dpr = Math.min(window.devicePixelRatio || 1, S.mobile ? 1.5 : 2);
+      canvas.width = Math.floor(S.w * S.dpr); canvas.height = Math.floor(S.h * S.dpr);
+      ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+      build(); draw();
+    }
+    window.addEventListener("resize", function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; resize(); } });
+    document.addEventListener("visibilitychange", function () { S.tab = !document.hidden; start(); });
+    reduced.addEventListener("change", function () { draw(); start(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { S.seen = e[0].isIntersecting; start(); }, { threshold: 0.01 }).observe(hero);
+    }
+    function init() { lastW = window.innerWidth; resize(); start(); }
+    if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+  })();
+</script>
 
 <style>
   .hero {
     position: relative;
     background: var(--bg);
-    padding-block: 7rem 2.5rem;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: clamp(7.5rem, 19vh, 11.5rem) 3rem;
     text-align: center;
+    overflow: hidden;
   }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .wrap { position: relative; z-index: 1; }
 
   .hero-text {
     max-width: 880px;
-    margin: 0 auto 2.2rem;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  .kicker {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1rem;
   }
 
   h1 {
@@ -55,109 +229,29 @@ const t = strings[lang].hero;
     font-weight: 500;
     color: #fff;
     max-width: 600px;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.6rem;
   }
 
-  .cta-note {
-    margin-top: 0.9rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 1.25rem 0.65rem 0.8rem;
+    background: #0A0A0A;
     color: #fff;
-    max-width: 480px;
-  }
-
-  .btn { font-size: 1rem; padding: 0.95rem 1.6rem; }
-
-  /* Three service cards, fanned. Hover/focus lifts one and dims the others. */
-  .deck {
-    position: relative;
-    height: 330px;
-    width: min(100%, 720px);
-    margin: 0 auto;
-    text-align: left;
-  }
-
-  .deck a {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 250px;
-    background: #F8F8F5;
-    color: var(--color-ink);
+    border: 1.5px solid var(--line-strong);
     text-decoration: none;
-    padding: 0.4rem 0.4rem 0.6rem;
-    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9);
-    transform: translate(var(--x), var(--y)) rotate(var(--r));
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, opacity 0.45s ease, filter 0.45s ease;
-    will-change: transform;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: border-color 0.2s ease;
   }
 
-  .deck a img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .deck a span {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.55rem 0.3rem 0;
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  .deck a span i {
-    font-style: normal;
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #12A594;
-  }
-
-  .deck a:nth-child(1) { --x: 0px;   --y: 34px; --r: -6deg; z-index: 1; }
-  .deck a:nth-child(2) { --x: 235px; --y: 0px;  --r: 0deg;  z-index: 2; }
-  .deck a:nth-child(3) { --x: 470px; --y: 34px; --r: 6deg;  z-index: 3; }
-
-  .deck:hover a,
-  .deck:focus-within a { opacity: 0.55; filter: saturate(0.6); }
-
-  .deck a:hover,
-  .deck a:focus-visible {
-    opacity: 1;
-    filter: none;
-    transform: translate(var(--x), calc(var(--y) - 34px)) rotate(0deg) scale(1.1);
-    z-index: 10;
-    box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 1), 0 0 0 1px rgba(93, 227, 211, 0.35);
-    outline: none;
-  }
-
-  .deck a:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .deck a { transition: none; }
-  }
+  .wa-btn:hover { border-color: var(--accent); }
+  .wa-btn img { display: block; width: 30px; height: 30px; }
 
   @media (max-width: 900px) {
-    .hero { padding-block: 3rem 2rem; }
+    .hero { padding-block: 5.5rem 2rem; }
     h1 br { display: none; }
-    .deck {
-      height: auto;
-      width: 100%;
-      display: flex;
-      gap: 0.8rem;
-      overflow-x: auto;
-      padding: 0.5rem 0.2rem 1rem;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-    .deck a { position: static; flex: 0 0 220px; transform: none; scroll-snap-align: start; }
-    .deck:hover a, .deck:focus-within a { opacity: 1; filter: none; }
-    .deck a:hover { transform: none; }
   }
 
   @media (max-width: 700px) {
