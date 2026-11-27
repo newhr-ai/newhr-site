@@ -4,13 +4,13 @@ import { strings, linkedin, linkedinPosts, newsletterUrl, type Lang } from "../i
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = strings[lang].about;
-const photo = "/images/about-tolga-egitim-bw.jpg";
+const photo = "/images/about-egitim-genis-bw.jpg";
 ---
 
 <section class="about" id="hakkinda">
   <div class="wrap grid">
     <figure class="photo">
-      <img src={photo} alt={t.photoAlt} width="1166" height="1458" loading="lazy" decoding="async" />
+      <img src={photo} alt={t.photoAlt} width="1800" height="900" loading="lazy" decoding="async" />
       <figcaption>
         <a class="name-link" href={linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.linkedinAria}>
           {t.name}
@@ -39,21 +39,33 @@ const photo = "/images/about-tolga-egitim-bw.jpg";
 <style>
   .about { padding-block: 5rem; background: var(--bg-alt); }
 
+  /* Wide photo across the full width, text below it in two columns. */
   .grid {
     display: grid;
-    grid-template-columns: 0.7fr 1.7fr;
-    gap: 3rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2rem 3rem;
     align-items: start;
   }
 
-  .photo { margin: 0; }
+  .photo { margin: 0; grid-column: 1 / -1; }
+
+  /* Heading on the left, story, figures and links on the right. */
+  .text {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.85fr 1.3fr;
+    column-gap: 3rem;
+    align-items: start;
+  }
+  .text > :global(*) { grid-column: 2; }
+  .text h2 { grid-column: 1; grid-row: 1 / span 6; }
 
   .photo img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 2 / 1;
     object-fit: cover;
-    object-position: center top;
+    object-position: center;
     filter: grayscale(1);
   }
 
@@ -104,7 +116,9 @@ const photo = "/images/about-tolga-egitim-bw.jpg";
   @media (max-width: 800px) {
     .about { padding-block: 3.5rem; }
     .grid { grid-template-columns: 1fr; gap: 1.6rem; }
-    .photo { max-width: 320px; }
+    .text { grid-template-columns: 1fr; }
+    .text > :global(*), .text h2 { grid-column: 1; grid-row: auto; }
+    .photo img { aspect-ratio: 3 / 2; object-position: 62% center; }
     .stats { gap: 1rem 1.6rem; }
   }
 </style>
