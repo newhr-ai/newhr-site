@@ -59,9 +59,9 @@ export const strings = {
     nav: {
       services: "Hizmetler",
       servicesMenu: [
-        { label: "İK Liderleriyle 1-1 AI Çalışması", href: "#hizmetler" },
+        { label: "İK Liderleriyle 1-1 AI Çalışması", href: "#hizmet-01" },
         { label: "Ekip programları ve eğitimler", href: "#egitim" },
-        { label: "Proje danışmanlığı", href: "#hizmetler" },
+        { label: "Proje danışmanlığı", href: "#hizmet-03" },
       ],
       about: "Hakkımızda",
       resources: "Kaynaklar",
@@ -292,9 +292,9 @@ export const strings = {
     nav: {
       services: "Services",
       servicesMenu: [
-        { label: "1-1 AI Sessions with HR Leaders", href: "#hizmetler" },
+        { label: "1-1 AI Sessions with HR Leaders", href: "#hizmet-01" },
         { label: "Team programs and training", href: "#egitim" },
-        { label: "Project advisory", href: "#hizmetler" },
+        { label: "Project advisory", href: "#hizmet-03" },
       ],
       about: "About",
       resources: "Resources",
@@ -369,7 +369,7 @@ export const strings = {
           lead: "The HR team starts using AI in its own work.",
           points: [
             { t: "From Awareness to Practice", d: "For the whole HR team. Participants practise writing prompts, checking outputs and setting up AI assistants on their own HR work." },
-            { t: "HR's Role in AI Transformation", d: "For the HR leadership team. Use cases, pilot selection and a risk framework are defined." },
+            { t: "HR's Role in AI Transformation", d: "For the leadership team. Use cases, pilot selection and a risk framework are defined." },
             { t: "HR capability programs", d: "Stakeholder Management and Influence, HR That Speaks with Data, HR Metrics and People Analytics." },
             { t: "Designed around your needs", d: "Built for a single HR function, with the organisation's own tools and processes." },
           ],

@@ -95,10 +95,15 @@ const consent =
           var path = location.pathname;
           var isEn = path === "/en" || path.indexOf("/en/") === 0;
           var stored = localStorage.getItem("nh_lang");
+          // Keep the visitor on the same page in the other language
+          // (/downloads/ <-> /en/downloads/, /privacy/ <-> /en/privacy/).
+          var paired = ["/", "/downloads/", "/privacy/"];
+          var p = path.charAt(path.length - 1) === "/" ? path : path + "/";
           if (stored === "en" && !isEn) {
-            location.replace("/en/" + location.search + location.hash);
+            location.replace((paired.indexOf(p) > -1 ? "/en" + p : "/en/") + location.search + location.hash);
           } else if (stored === "tr" && isEn) {
-            location.replace("/" + location.search + location.hash);
+            var trPath = p.slice(3);
+            location.replace((paired.indexOf(trPath) > -1 ? trPath : "/") + location.search + location.hash);
           }
         } catch (e) {}
       })();

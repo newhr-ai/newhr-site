@@ -19,7 +19,7 @@ const t = strings[lang].services;
          on touch screens a tap on the heading toggles it. -->
     <div class="svc" data-svc>
       {t.items.map((s) => (
-        <article class="item" id={s.num === "02" ? "egitim" : undefined}>
+        <article class="item" id={s.num === "02" ? "egitim" : `hizmet-${s.num}`}>
           <button type="button" class="item-head" aria-expanded="false" aria-controls={`svc-panel-${s.num}`}>
             <span class="num">{s.num}</span>
             <span class="title">{s.title}</span>
@@ -62,6 +62,19 @@ const t = strings[lang].services;
       });
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") items.forEach(function (o) { set(o, false); }); });
+    // A menu link to one service opens that service's panel; a click elsewhere closes panels.
+    function openById(id) {
+      var el = id ? document.getElementById(id) : null;
+      if (!el || items.indexOf(el) === -1) return false;
+      items.forEach(function (o) { set(o, o === el); });
+      return true;
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+      if (a && openById((a.hash || "").slice(1))) return;
+      if (!root.contains(e.target)) items.forEach(function (o) { set(o, false); });
+    });
+    openById((location.hash || "").slice(1));
   })();
 </script>
 
@@ -85,7 +98,7 @@ const t = strings[lang].services;
     border-top: 0.5px solid var(--line-strong);
   }
 
-  .item { position: relative; }
+  .item { position: relative; scroll-margin-top: 1rem; }
 
   .item-head {
     display: grid;
