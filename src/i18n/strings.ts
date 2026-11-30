@@ -396,7 +396,7 @@ export const strings = {
       heading: "I look at AI through an HR lens.",
       body: [
         "In the daily pace of HR, it is hard to find the time to follow new AI tools, try them and work out which ones will actually help. I make that my focus. I test the tools on HR scenarios, distil what I learn, and together we adapt what works to your team's needs.",
-        "In more than 15 years in HR, I worked at TEB in talent management, training, HR projects and HR business partnering. At Bank of China Türkiye and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
+        "In more than 15 years in HR, I worked at TEB, the BNP Paribas joint venture bank in Türkiye, in talent management, training, HR projects and HR business partnering. At Bank of China Türkiye and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
       ],
       name: "Tolga Temtek",
       photoAlt: "Tolga Temtek speaking in front of a screen during a training session",
