@@ -5,7 +5,7 @@ pageTitle: "Privacy Policy — New HR AI"
 eyebrow: "PRIVACY"
 title: "Privacy Policy"
 org: "New HR AI"
-updated: "Last updated: 8 June 2026"
+updated: "Last updated: 30 November 2026"
 ---
 
 This policy explains what personal data New HR AI collects, why, and what rights you have over it. It is written to comply with the EU General Data Protection Regulation (GDPR).
@@ -27,16 +27,31 @@ For anything in this policy, or to exercise any of your rights, use the contact 
 
 **When you contact us by email**, we keep your message and email address so we can reply.
 
+**When you write to us on WhatsApp**, we process your WhatsApp user ID, your phone number if WhatsApp shares it, your profile name and your username if you have one, your text messages, and the date and time of the messages. We do not store the content of voice notes, images or files; we only record that one was sent. Details are in the "WhatsApp assistant" section below.
+
 We do not collect special-category data (such as health, political, or biometric data), and the assessment is not designed to capture it.
 
 ## How your report is generated
 
 Your assessment report is produced automatically. We use AI-assisted analysis of your answers to calculate your scores across the assessment dimensions and to generate the written insights and recommendations in your report. This is automated processing, but it produces informational feedback only. It does not make any decision that has legal or similarly significant effects on you.
 
+## WhatsApp assistant
+
+When you write to us on WhatsApp, New HR AI's AI assistant answers first. Tolga Temtek can access the conversations and replies himself when needed. The first message states that the assistant is an AI.
+
+The assistant answers your questions about our services and, if you ask, helps you plan a call. It does not quote prices, does not confirm appointments, and does not make any decision that has legal or similarly significant effects on you.
+
+To write the reply, the text of the conversation is sent to Anthropic's AI model. Your profile name, phone number and WhatsApp ID are not sent to the model. Personal information that you include in a message yourself may be sent as part of the message text. By default, Anthropic does not use content received this way to train its models.
+
+Please do not share personal or confidential information in this channel, such as health details, CVs, or employee or candidate records. When such content is detected, it is left out of later AI requests, automated replies stop, and the conversation is handed to Tolga. The content may already have been sent to the AI provider before it was detected.
+
+To have your conversation deleted or to receive a copy, write to us on WhatsApp or email **hello@newhr.ai**.
+
 ## Why we use your data, and our legal basis
 
 - **To generate and deliver your assessment report.** This is the service you asked for, so the legal basis is performance of your request. We use your answers to produce your personal and organisational report as described above.
 - **To send you HR AI insights and updates**, only if you tick the opt-in box. The legal basis is your consent. The box is unticked by default; if you do not tick it, we do not send you anything beyond your report. You can withdraw this consent at any time.
+- **To answer your questions when you write to us on WhatsApp and, if you ask, to plan a call.** You start the conversation, so the legal basis is performance of your request.
 - **For website and assessment analytics.** The legal basis is your consent, given through the cookie banner. Analytics cookies (Microsoft Clarity, Google Analytics) are only set if you agree, and if you decline they are not used.
 
 ## Who we share it with
@@ -45,17 +60,19 @@ We do not sell your data. We share it only with the service providers that help 
 
 - **Hosting:** Netlify, which hosts the website and processes requests.
 - **Analytics:** Microsoft (Clarity) and Google (Google Analytics), for website usage statistics, only if you accept analytics cookies.
+- **WhatsApp assistant:** only if you write to us on WhatsApp, Meta (WhatsApp Business Platform) to deliver the messages, Anthropic for the AI model that writes the reply, Netlify to host the application and store the conversations (storage in Frankfurt, within the EU), and Resend for the alert emails sent to us. The alert emails contain no message text, name or number.
 - **Email updates:** if you opt in, we use your email to send you HR AI updates through an email delivery provider we select. We will update this policy to name the provider once one is in use.
 
 ### International transfers
 
-Some of these providers are based outside the European Economic Area, in the United States, specifically Netlify (hosting), Microsoft (Clarity), and Google (Analytics), along with any email delivery provider we later use for updates. Where your data is transferred to them, the transfer is covered by appropriate safeguards, such as the EU Standard Contractual Clauses or the EU-US Data Privacy Framework where the provider is certified.
+Some of these providers are based outside the European Economic Area, in the United States, specifically Netlify (hosting), Microsoft (Clarity), and Google (Analytics), along with any email delivery provider we later use for updates. Meta, Anthropic and Resend, which we use for the WhatsApp assistant, may also process data in the United States. Where your data is transferred to them, the transfer is covered by appropriate safeguards, such as the EU Standard Contractual Clauses or the EU-US Data Privacy Framework where the provider is certified.
 
 ## How long we keep it
 
 - **Assessment data:** up to 24 months after you complete the assessment, after which it is deleted. We delete it sooner if you ask us to.
 - **Newsletter data:** until you unsubscribe.
 - **Email correspondence:** up to 24 months after our last exchange.
+- **WhatsApp conversations:** in our own system, removed by the daily deletion run once 29 days have passed since the last activity in the conversation. We delete them sooner if you ask us to. Meta and Anthropic apply their own retention periods.
 - **Analytics data:** retained according to the analytics providers' standard settings (for Google Analytics, up to 14 months).
 
 ## Your rights
