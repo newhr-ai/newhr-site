@@ -1,6 +1,6 @@
 ---
 import Header from "../components/Header.astro";
-import { strings, whatsappUrl, type Lang } from "../i18n/strings";
+import { strings, whatsappUrl, showWhatsapp, type Lang } from "../i18n/strings";
 
 import "../styles/global.css";
 
@@ -132,9 +132,11 @@ const consent =
       </div>
     </div>
 
-    <a class="floating-wa" href={whatsappUrl} aria-label={strings[lang].hero.waLabel}>
-      <img src="/icons/whatsapp-glyph-green.svg" alt="" width="38" height="38" />
-    </a>
+    {showWhatsapp && (
+      <a class="floating-wa" href={whatsappUrl} aria-label={strings[lang].hero.waLabel}>
+        <img src="/icons/whatsapp-glyph-green.svg" alt="" width="38" height="38" />
+      </a>
+    )}
 
     <script is:inline>
       // GDPR: analytics (Microsoft Clarity + GA4) are injected ONLY after the

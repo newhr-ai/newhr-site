@@ -17,6 +17,8 @@ export const mailto = (lang: Lang, subject?: string) => {
 // pre-filled subject and body so the first reply already carries the basics.
 // WhatsApp line set up on 24 Nov 2026. Used by the hero button and the floating button.
 export const whatsappUrl = "https://wa.me/33659834422";
+// Hidden at launch (30 Nov 2026): set to true once messages to this line reach an inbox.
+export const showWhatsapp = false;
 
 export const discoveryMailto = (lang: Lang) => {
   const subject = lang === "tr" ? "Keşif görüşmesi talebi" : "Discovery call request";
