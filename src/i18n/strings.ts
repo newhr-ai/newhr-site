@@ -15,6 +15,11 @@ export const mailto = (lang: Lang, subject?: string) => {
 
 // Discovery call CTA (hero + nav). Decision 5 Oct 2026: no scheduler, mailto with a
 // pre-filled subject and body so the first reply already carries the basics.
+// WhatsApp line set up on 24 Nov 2026. Used by the hero button and the floating button.
+export const whatsappUrl = "https://wa.me/33659834422";
+// Hidden at launch (30 Nov 2026): set to true once messages to this line reach an inbox.
+export const showWhatsapp = false;
+
 export const discoveryMailto = (lang: Lang) => {
   const subject = lang === "tr" ? "Keşif görüşmesi talebi" : "Discovery call request";
   const body =
@@ -56,9 +61,9 @@ export const strings = {
     nav: {
       services: "Hizmetler",
       servicesMenu: [
-        { label: "Kurumsal eğitim ve workshoplar", href: "#egitim" },
-        { label: "HR AI proje danışmanlığı", href: "#hizmetler" },
-        { label: "Konuşmalar", href: "#hizmetler" },
+        { label: "İK Liderleriyle 1-1 AI Çalışması", href: "#hizmet-01" },
+        { label: "Ekip programları ve eğitimler", href: "#egitim" },
+        { label: "Proje danışmanlığı", href: "#hizmet-03" },
       ],
       about: "Hakkımızda",
       resources: "Kaynaklar",
@@ -67,6 +72,9 @@ export const strings = {
       close: "Kapat",
     },
     hero: {
+      kicker: "Gürültüden sinyale.",
+      wa: "WhatsApp'tan yazın",
+      waLabel: "WhatsApp ile yazın",
       titleLine1: "Yapay zekâyı İK'nın gündeminden",
       titleLine2: "işine taşıyoruz.",
       lead: "İK ekiplerinin yapay zekâ dönüşümünü kendi süreçleri üzerinde yapılandırıyor, hızlandırıyor ve iş sonucuna bağlıyoruz.",
@@ -116,40 +124,43 @@ export const strings = {
       items: [
         {
           num: "01",
-          title: "Kurumsal eğitim ve workshoplar",
-          list: [
-            "İK İçin Uygulamalı Yapay Zekâ Atölyesi",
-            "Yapay Zekâ Dönüşümünde İK’nın Rolü: Önce Kendi İşimizi Dönüştürmek",
-            "İş Birimleriyle Stratejik Ortaklık: Veriyle Konuşan İK",
-            "Paydaş Yönetimi ve Etkileme",
-            "İhtiyacınıza Özel Eğitim Tasarımı",
+          title: "İK Liderleriyle 1-1 AI Çalışması",
+          lead: "Claude, ChatGPT ya da Gemini: hangisini kullanıyorsanız, kendi işiniz üzerinde onda derinleşiyoruz.",
+          points: [
+            { t: "Nasıl ilerler", d: "Lider gerçek bir işini getirir: bir sunum, bir rapor ya da bir karar notu." },
+            { t: "Seans sonunda", d: "Üzerinde birlikte çalışılmış bir taslak ve benzer işlerde kullanabileceğiniz bir yöntem." },
+            { t: "Araç ve veri", d: "Kurumun onayladığı araç kullanılır. Hangi verinin kullanılacağı baştan belirlenir." },
           ],
         },
         {
           num: "02",
-          title: "HR AI proje danışmanlığı",
-          quote: "Hayata geçirmek istediğimiz bir HR AI projesi var.",
-          body: [
-            "Projenin kapsamını ve nasıl ilerleyeceğini birlikte netleştiririz. İlk denemeden uygulamaya kadar, İK ihtiyaçları ve projede yer alan ekiplerle çalışırız.",
+          title: "Ekip programları ve eğitimler",
+          lead: "İK ekibi yapay zekâyı kendi işlerinde kullanmaya başlar.",
+          points: [
+            { t: "Farkındalıktan Uygulamaya", d: "İK ekibinin tamamı için. Katılımcılar kendi İK işlerinde istem yazmayı, çıktıları kontrol etmeyi ve yapay zekâ asistanları hazırlamayı uygular." },
+            { t: "İK'nın AI Dönüşümündeki Rolü", d: "Yönetim ekibi için. Kullanım alanları, pilot seçimi ve risk çerçevesi belirlenir." },
+            { t: "İK yetkinlik programları", d: "Paydaş Yönetimi ve Etki, Veriyle Konuşan İK, HR Metrics ve People Analytics." },
+            { t: "İhtiyaca göre tasarım", d: "Tek bir İK fonksiyonu için, kurumun kendi araçları ve süreçleriyle tasarlanır." },
           ],
         },
         {
           num: "03",
-          title: "Konuşmalar",
-          quote: "İK’da yapay zekâyı ekibimizin gündemine taşımak istiyoruz.",
-          body: [
-            "İK buluşmaları, liderlik toplantıları ve şirket içi etkinlikler için; yapay zekânın İK’daki kullanım alanlarını ve ortaya çıkardığı soruları somut örneklerle ele alırım.",
+          title: "Proje danışmanlığı",
+          lead: "Yapay zekânın hangi İK işlerinde kullanılacağını belirliyor, seçilen uygulamaları ekiple birlikte deniyoruz.",
+          points: [
+            { t: "Keşif ve tanı", d: "Hangi araçlar açık, ekip ne kadar kullanıyor, en çok zaman hangi işlere gidiyor?" },
+            { t: "Pilot", d: "Seçilen bir iki kullanım alanı ekiple birlikte uygulamaya alınır." },
+            { t: "Uygulama ve ekibe devir", d: "Yaygınlaştırma planı, sorumlular ve çalışma düzeni belirlenir." },
           ],
         },
       ],
-      format: "Online veya yerinde · Türkçe veya İngilizce",
       cardCta: "İletişime geçin →",
       caption:
         "Fiyat ve süre, ekip büyüklüğü ve kapsama göre kısa bir görüşme sonrasında paylaşılır.",
     },
     about: {
       eyebrow: "Hakkımızda",
-      heading: "Her gelişmeyi takip etmek zorunda değilsiniz.",
+      heading: "Yapay zekâya İK merceğinden bakıyorum.",
       body: [
         "İK’nın günlük temposunda yeni yapay zekâ araçlarını takip etmek, denemek ve hangisinin işinize yarayacağını anlamak için zaman bulmak kolay değil. Ben odağımı buna ayırıyorum. Araçları İK senaryolarında deniyor, öğrendiklerimi süzerek paylaşıyor ve işe yarayanları ekibinizin ihtiyaçlarına birlikte uyarlıyoruz.",
         "15 yılı aşkın İK kariyerimde TEB’de yetenek yönetimi, eğitim, İK projeleri ve İK iş ortaklığı alanlarında çalıştım. Bank of China Türkiye ve ColendiBank’ta İK fonksiyonlarını sıfırdan kurdum ve yönettim. Bugün bu deneyimle İK ekiplerinin yapay zekâyı kendi işlerinde kullanmasına destek oluyorum.",
@@ -162,7 +173,7 @@ export const strings = {
       stat2: "2 banka",
       stat2Label: "Sıfırdan kurulan ve yönetilen İK fonksiyonu",
       postsLink: "LinkedIn yazılarım ↗",
-      newsletterLink: "Bültenim ↗",
+      newsletterLink: "Bültenim: İK'da yapay zekâ ↗",
     },
     contact: {
       eyebrow: "İletişim",
@@ -283,9 +294,9 @@ export const strings = {
     nav: {
       services: "Services",
       servicesMenu: [
-        { label: "Corporate training and workshops", href: "#egitim" },
-        { label: "HR AI project advisory", href: "#hizmetler" },
-        { label: "Talks", href: "#hizmetler" },
+        { label: "1-1 AI Sessions with HR Leaders", href: "#hizmet-01" },
+        { label: "Team programs and training", href: "#egitim" },
+        { label: "Project advisory", href: "#hizmet-03" },
       ],
       about: "About",
       resources: "Resources",
@@ -294,6 +305,9 @@ export const strings = {
       close: "Close",
     },
     hero: {
+      kicker: "From noise to signal.",
+      wa: "Message us on WhatsApp",
+      waLabel: "Message us on WhatsApp",
       titleLine1: "We move AI from HR's agenda",
       titleLine2: "into HR's work.",
       lead: "We structure, accelerate and connect HR teams' AI transformation to business results, working on their own processes.",
@@ -343,43 +357,46 @@ export const strings = {
       items: [
         {
           num: "01",
-          title: "Corporate training and workshops",
-          list: [
-            "Hands-on AI Workshop for HR",
-            "HR’s Role in AI Transformation: Start with Our Own Work",
-            "Strategic Partnership with the Business: HR That Speaks with Data",
-            "Stakeholder Management and Influence",
-            "Training Designed Around Your Needs",
+          title: "1-1 AI Sessions with HR Leaders",
+          lead: "Claude, ChatGPT or Gemini: whichever you use, we go deep in it, on your own work.",
+          points: [
+            { t: "How it works", d: "The leader brings a real piece of work: a presentation, a report or a decision note." },
+            { t: "After the session", d: "A draft we worked on together and a method you can reuse on similar work." },
+            { t: "Tools and data", d: "We use the tool your organisation has approved. Which data may be used is agreed at the start." },
           ],
         },
         {
           num: "02",
-          title: "HR AI project advisory",
-          quote: "We have an HR AI project we want to bring to life.",
-          body: [
-            "We define the project's scope and the way forward together. From the first pilot to rollout, we work with HR's needs and the teams involved in the project.",
+          title: "Team programs and training",
+          lead: "The HR team starts using AI in its own work.",
+          points: [
+            { t: "From Awareness to Practice", d: "For the whole HR team. Participants practise writing prompts, checking outputs and setting up AI assistants on their own HR work." },
+            { t: "HR's Role in AI Transformation", d: "For the leadership team. Use cases, pilot selection and a risk framework are defined." },
+            { t: "HR capability programs", d: "Stakeholder Management and Influence, HR That Speaks with Data, HR Metrics and People Analytics." },
+            { t: "Designed around your needs", d: "Built for a single HR function, with the organisation's own tools and processes." },
           ],
         },
         {
           num: "03",
-          title: "Talks",
-          quote: "We want to put AI in HR on our team's agenda.",
-          body: [
-            "For HR meetups, leadership meetings and internal events: I take on where AI is used in HR and the questions it raises, with concrete examples.",
+          title: "Project advisory",
+          lead: "We define which HR tasks AI will be used for and try the selected applications together with the team.",
+          points: [
+            { t: "Discovery and diagnosis", d: "Which tools are available, how much does the team use them, where does most of the time go?" },
+            { t: "Pilot", d: "One or two selected use cases are put into practice together with the team." },
+            { t: "Rollout and handover", d: "The rollout plan, owners and ways of working are defined." },
           ],
         },
       ],
-      format: "Online or on-site · Turkish or English",
       cardCta: "Get in touch →",
       caption:
         "Pricing and duration are shared after a short call, based on team size and scope.",
     },
     about: {
       eyebrow: "About",
-      heading: "You don't have to follow every development.",
+      heading: "I look at AI through an HR lens.",
       body: [
         "In the daily pace of HR, it is hard to find the time to follow new AI tools, try them and work out which ones will actually help. I make that my focus. I test the tools on HR scenarios, distil what I learn, and together we adapt what works to your team's needs.",
-        "In more than 15 years in HR, I worked at TEB in talent management, training, HR projects and HR business partnering. At Bank of China Türkiye and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
+        "In more than 15 years in HR, I worked at TEB, the BNP Paribas joint venture bank in Türkiye, in talent management, training, HR projects and HR business partnering. At Bank of China Türkiye and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
       ],
       name: "Tolga Temtek",
       photoAlt: "Tolga Temtek speaking in front of a screen during a training session",
@@ -389,7 +406,7 @@ export const strings = {
       stat2: "2 banks",
       stat2Label: "HR functions built from scratch and led",
       postsLink: "My LinkedIn posts ↗",
-      newsletterLink: "My newsletter ↗",
+      newsletterLink: "My newsletter: AI in HR ↗",
     },
     contact: {
       eyebrow: "Contact",

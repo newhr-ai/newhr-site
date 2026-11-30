@@ -15,36 +15,68 @@ const t = strings[lang].services;
       <p class="intro">{t.intro}</p>
     </div>
 
-    <div class="cards">
+    <!-- Three headings. Each opens its panel downwards on hover or keyboard focus;
+         on touch screens a tap on the heading toggles it. -->
+    <div class="svc" data-svc>
       {t.items.map((s) => (
-        <article class="card" id={s.num === "01" ? "egitim" : undefined}>
-          <div class="card-head">
+        <article class="item" id={s.num === "02" ? "egitim" : `hizmet-${s.num}`}>
+          <button type="button" class="item-head" aria-expanded="false" aria-controls={`svc-panel-${s.num}`}>
             <span class="num">{s.num}</span>
-            <h3>{s.title}</h3>
-          </div>
-          {"list" in s ? (
-            <ul class="tlist">
-              {s.list.map((item) => <li>{item}</li>)}
-            </ul>
-          ) : (
-            <>
-              <p class="quote">“{s.quote}”</p>
-              <div class="body">
-                {s.body.map((p) => <p>{p}</p>)}
-              </div>
-            </>
-          )}
-          <div class="card-foot">
-            <span class="format">{t.format}</span>
-            <a href="#iletisim">{t.cardCta}</a>
+            <span class="title">{s.title}</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="panel" id={`svc-panel-${s.num}`}>
+            <div class="panel-in">
+              <p class="lead">{s.lead}</p>
+              <dl>
+                {s.points.map((p) => (
+                  <div>
+                    <dt>{p.t}</dt>
+                    <dd>{p.d}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </article>
       ))}
     </div>
 
-    <p class="caption">{t.caption}</p>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector("[data-svc]");
+    if (!root) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll(".item"));
+    function set(item, open) {
+      item.classList.toggle("is-open", open);
+      item.querySelector(".item-head").setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    items.forEach(function (item) {
+      // Tap or click toggles (touch screens have no hover); opening one closes the others.
+      item.querySelector(".item-head").addEventListener("click", function () {
+        var open = !item.classList.contains("is-open");
+        items.forEach(function (o) { set(o, o === item ? open : false); });
+      });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") items.forEach(function (o) { set(o, false); }); });
+    // A menu link to one service opens that service's panel; a click elsewhere closes panels.
+    function openById(id) {
+      var el = id ? document.getElementById(id) : null;
+      if (!el || items.indexOf(el) === -1) return false;
+      items.forEach(function (o) { set(o, o === el); });
+      return true;
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+      if (a && openById((a.hash || "").slice(1))) return;
+      if (!root.contains(e.target)) items.forEach(function (o) { set(o, false); });
+    });
+    openById((location.hash || "").slice(1));
+  })();
+</script>
 
 <style>
   .services { padding-block: 5rem; background: var(--bg); }
@@ -54,94 +86,93 @@ const t = strings[lang].services;
     grid-template-columns: 1.1fr 1fr;
     gap: 2rem;
     align-items: end;
-    margin-bottom: 1.6rem;
+    margin-bottom: 2rem;
   }
 
-  .intro { font-size: 1.05rem; color: var(--fg-soft); max-width: 480px; }
+  .intro { font-size: 1.05rem; color: #fff; max-width: 480px; }
 
-  .cards {
+  .svc {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
+    gap: 1.6rem;
+    border-top: 0.5px solid var(--line-strong);
   }
 
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-    background: var(--card);
-    color: var(--card-fg);
-    padding: 1.8rem 1.6rem 1.5rem;
-    border-top: 3px solid var(--accent);
+  .item { position: relative; scroll-margin-top: 1rem; }
+
+  .item-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 1.3rem 0 1.2rem;
+    background: none;
+    border: 0;
+    color: #fff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
   }
 
-  .card-head { display: flex; align-items: baseline; gap: 0.7rem; }
+  .num { font-size: 0.85rem; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+  .title { font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .caret { font-size: 0.9rem; transition: transform 0.3s ease; }
 
-  .num {
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #12A594;
+  /* The panel drops down over what follows, like a menu, so the page does not jump. */
+  .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
   }
 
-  h3 { font-size: 1.3rem; }
+  .panel-in { padding: 1.2rem 1.3rem 1.4rem; }
+  .lead { font-size: 1rem; line-height: 1.5; color: #fff; }
+  dl { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+  dt { font-size: 0.95rem; font-weight: 700; color: var(--accent-text); }
+  dd { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.5; color: #fff; }
 
-  .quote {
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    color: #12A594;
+  .item.is-open .panel,
+  .item:focus-within .panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+  }
+  .item.is-open .caret,
+  .item:focus-within .caret { transform: rotate(180deg); }
+
+  @media (hover: hover) {
+    .item:hover .panel {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+    }
+    .item:hover .caret { transform: rotate(180deg); }
+    .item:hover .title { color: var(--accent-text); }
   }
 
-  .tlist {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 0.5px solid rgba(10, 10, 10, 0.2);
-  }
-
-  .tlist li {
-    padding: 0.7rem 0;
-    border-bottom: 0.5px solid rgba(10, 10, 10, 0.2);
-    font-size: 0.92rem;
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
-  .tlist li:last-child { border-bottom: 0; }
-
-  .body { display: grid; gap: 0.6rem; }
-  .body p { font-size: 0.95rem; line-height: 1.55; }
-
-  .card-foot {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding-top: 0.9rem;
-    border-top: 0.5px solid rgba(10, 10, 10, 0.2);
-  }
-
-  .format { font-size: 0.78rem; font-weight: 600; }
-
-  .card-foot a {
-    font-size: 0.92rem;
-    font-weight: 800;
-    text-decoration: none;
-    color: var(--color-ink);
-  }
-
-  .card-foot a:hover { color: #12A594; }
-
-  .caption { margin-top: 1.5rem; font-size: 0.92rem; color: var(--fg-soft); }
-
-  @media (max-width: 1000px) {
-    .cards { grid-template-columns: 1fr; }
+  @media (prefers-reduced-motion: reduce) {
+    .panel, .caret { transition: none; }
   }
 
   @media (max-width: 900px) {
     .services { padding-block: 3.5rem; }
     .head { grid-template-columns: 1fr; gap: 0.8rem; }
+    .svc { grid-template-columns: 1fr; gap: 0; border-top: 0; }
+    .item { border-top: 0.5px solid var(--line-strong); }
+    /* On small screens the panel opens in place, as an accordion. */
+    .panel { position: static; border: 0; display: none; opacity: 1; visibility: visible; transform: none; }
+    .item.is-open .panel { display: block; }
+    .panel-in { padding: 0 0 1.3rem; }
   }
 </style>
