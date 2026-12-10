@@ -28,18 +28,15 @@ const webhook =
   </div>
 
   <!-- Filtered list of sources referenced in the LinkedIn posts. Tolga's own
-       email-gated datasets go in as the first group ("Kendi verilerim"); the
-       featured one shows its form open (10 Dec 2026). The assessment block was
+       datasets go in as the first group ("Kendi verilerim"), downloaded directly
+       without an email form (Tolga, 10 Dec 2026; the old email gate and its script
+       are no longer used). The assessment block was
        removed from this page on 5 Oct 2026 (its strings stay in downloads.*). -->
   <Research lang={lang} dataCount={t.resources.length}>
       {
         t.resources.map((res) => (
           <div
             class={res.featured ? "dl-card is-featured" : "dl-card"}
-            data-webhook={webhook}
-            data-file={res.file}
-            data-filename={res.fileName}
-            data-lang={lang}
           >
             {res.featured ? (
               <div class="dl-feature">
@@ -55,67 +52,19 @@ const webhook =
                 <p class="dl-resource-meta">{t.ownData} · {res.meta}</p>
                 <h3 class="dl-resource-title">{res.title}</h3>
               </div>
-              <button
-                class="dl-open"
-                type="button"
-                aria-expanded="true"
-                aria-controls={`dl-form-${res.fileName}`}
-              >
+              <a class="dl-open" href={res.file} download={res.fileName}>
                 {t.stripCta}
-              </button>
+              </a>
             </div>
             )}
 
-            <form class="dl-form" id={`dl-form-${res.fileName}`} novalidate>
-              <p class="dl-form-heading">{t.formHeading}</p>
-
-              <label class="dl-label" for={`dl-email-${res.fileName}`}>
-                {t.emailLabel}
-              </label>
-              <input
-                class="dl-input dl-email"
-                id={`dl-email-${res.fileName}`}
-                name="email"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder={t.emailPlaceholder}
-              />
-
-              <label class="dl-label" for={`dl-name-${res.fileName}`}>
-                {t.nameLabel}
-              </label>
-              <input
-                class="dl-input dl-name"
-                id={`dl-name-${res.fileName}`}
-                name="name"
-                type="text"
-                autocomplete="name"
-                placeholder={t.namePlaceholder}
-              />
-
-              <p class="dl-error" hidden>
-                {t.invalidEmail}
-              </p>
-
-              <button class="dl-submit" type="submit">
-                {t.submit}
-              </button>
-
-              <p class="dl-privacy">
-                {t.privacyNotePre}
-                <a href={privacyHref}>{t.privacyNoteLink}</a>
-                {t.privacyNotePost}
-              </p>
-            </form>
-
-            <div class="dl-success" hidden>
-              <p class="dl-success-heading">{t.successHeading}</p>
-              <p class="dl-success-note">{t.successNote}</p>
-              <a class="dl-download" href={res.file} download={res.fileName}>
-                {t.downloadCta}
-              </a>
-            </div>
+            {res.featured && (
+              <div class="dl-direct-wrap">
+                <a class="dl-submit dl-direct" href={res.file} download={res.fileName}>
+                  {t.directCta}
+                </a>
+              </div>
+            )}
           </div>
         ))
       }
@@ -194,6 +143,17 @@ const webhook =
 
   /* Featured dataset (10 Dec 2026): dark panel in the LinkedIn visual's style,
      large teal number, form open underneath. Sentence-case meta on purpose. */
+  /* Direct download, no email form (Tolga, 10 Dec 2026). */
+  .dl-direct-wrap {
+    padding: 1.5rem 2rem 2rem;
+  }
+
+  .dl-direct {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+  }
+
   .dl-card.is-featured {
     border-color: #0A0A0A;
   }

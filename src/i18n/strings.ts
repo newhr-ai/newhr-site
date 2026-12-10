@@ -224,6 +224,7 @@ export const strings = {
       // Slim dataset strip at the bottom of the page; the form opens on click.
       ownData: "Kendi verim",
       stripCta: "İndir →",
+      directCta: "Excel'i indir →",
       formHeading: "E-posta adresiniz",
       nameLabel: "İsim (isteğe bağlı)",
       namePlaceholder: "Adınız",
@@ -469,6 +470,7 @@ export const strings = {
       // Slim dataset strip at the bottom of the page; the form opens on click.
       ownData: "My own data",
       stripCta: "Download →",
+      directCta: "Download the Excel →",
       formHeading: "Your email address",
       nameLabel: "Name (optional)",
       namePlaceholder: "Your name",
