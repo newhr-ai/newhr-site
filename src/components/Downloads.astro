@@ -27,32 +27,33 @@ const webhook =
     </div>
   </div>
 
-  <!-- Filtered list of sources referenced in the LinkedIn posts. -->
-  <Research lang={lang} />
-
-  <!-- The email-gated dataset as a slim strip. The assessment block was removed
-       from this page on 5 Oct 2026 (its strings stay in downloads.* for later). -->
-  <div class="downloads-body">
-    <div class="downloads-inner">
-
-
-      <!-- Downloadable, email-gated resources. Each card is a slim strip; the
-           form opens when the strip's button is pressed (without JS the form
-           simply stays visible). -->
-
+  <!-- Filtered list of sources referenced in the LinkedIn posts. Tolga's own
+       email-gated datasets go in as the first group ("Kendi verilerim"); the
+       featured one shows its form open (10 Dec 2026). The assessment block was
+       removed from this page on 5 Oct 2026 (its strings stay in downloads.*). -->
+  <Research lang={lang} dataCount={t.resources.length}>
       {
         t.resources.map((res) => (
           <div
-            class="dl-card"
+            class={res.featured ? "dl-card is-featured" : "dl-card"}
             data-webhook={webhook}
             data-file={res.file}
             data-filename={res.fileName}
             data-lang={lang}
           >
+            {res.featured ? (
+              <div class="dl-feature">
+                <p class="dl-feature-meta">{t.ownData} · {res.meta}</p>
+                <p class="dl-big">{res.big}</p>
+                <p class="dl-big-note">{res.bigNote}</p>
+                <h3 class="dl-feature-title">{res.title}</h3>
+                <p class="dl-feature-desc">{res.desc}</p>
+              </div>
+            ) : (
             <div class="dl-resource">
               <div class="dl-resource-text">
                 <p class="dl-resource-meta">{t.ownData} · {res.meta}</p>
-                <h2 class="dl-resource-title">{res.title}</h2>
+                <h3 class="dl-resource-title">{res.title}</h3>
               </div>
               <button
                 class="dl-open"
@@ -63,6 +64,7 @@ const webhook =
                 {t.stripCta}
               </button>
             </div>
+            )}
 
             <form class="dl-form" id={`dl-form-${res.fileName}`} novalidate>
               <p class="dl-form-heading">{t.formHeading}</p>
@@ -117,8 +119,7 @@ const webhook =
           </div>
         ))
       }
-    </div>
-  </div>
+  </Research>
 </section>
 
 <style>
@@ -189,6 +190,73 @@ const webhook =
 
     border: 1px solid var(--color-ink);
     background: var(--color-white);
+  }
+
+  /* Featured dataset (10 Dec 2026): dark panel in the LinkedIn visual's style,
+     large teal number, form open underneath. Sentence-case meta on purpose. */
+  .dl-card.is-featured {
+    border-color: #0A0A0A;
+  }
+
+  .dl-feature {
+    padding: 2rem 2rem 2.25rem;
+
+    background: #0A0A0A;
+    color: #ffffff;
+  }
+
+  .dl-feature-meta {
+    margin-bottom: 1.25rem;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    color: #5DE3D3;
+  }
+
+  .dl-big {
+    font-size: clamp(3.5rem, 11vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+
+    color: #5DE3D3;
+  }
+
+  .dl-big-note {
+    margin-top: 0.6rem;
+
+    font-size: 1.05rem;
+    font-weight: 600;
+
+    color: #ffffff;
+  }
+
+  .dl-feature-title {
+    margin-top: 1.75rem;
+
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+
+    color: #ffffff;
+  }
+
+  .dl-feature-desc {
+    margin-top: 0.75rem;
+    max-width: 34rem;
+
+    font-size: 1rem;
+    line-height: 1.55;
+
+    color: #ffffff;
+  }
+
+  @media (max-width: 700px) {
+    .dl-feature {
+      padding: 1.5rem 1.25rem 1.75rem;
+    }
   }
 
   /* Slim strip: meta + title on the left, download button on the right. */
