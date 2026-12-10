@@ -4,9 +4,11 @@ import { researchItems } from "../data/research";
 
 interface Props {
   lang?: Lang;
+  // Number of downloadable datasets passed in through the default slot (10 Dec 2026).
+  dataCount?: number;
 }
 
-const { lang = "tr" } = Astro.props;
+const { lang = "tr", dataCount = 0 } = Astro.props;
 const t = strings[lang].research;
 
 // Group order on the page. Keys match `category` on each item and the keys of
@@ -30,8 +32,13 @@ const groups = order
   <div class="research-inner">
     <div class="rs-filter" role="group" aria-label={t.filterLabel}>
       <button type="button" class="rs-chip" data-filter="all" aria-pressed="true">
-        {t.all}<span class="rs-count">{researchItems.length}</span>
+        {t.all}<span class="rs-count">{researchItems.length + dataCount}</span>
       </button>
+      {dataCount > 0 && (
+        <button type="button" class="rs-chip" data-filter="veri" aria-pressed="false">
+          {t.categories.veri}<span class="rs-count">{dataCount}</span>
+        </button>
+      )}
       {
         groups.map((group) => (
           <button type="button" class="rs-chip" data-filter={group.key} aria-pressed="false">
@@ -40,6 +47,14 @@ const groups = order
         ))
       }
     </div>
+
+    {/* Tolga's own datasets come first, in "all" and under their own chip. */}
+    {dataCount > 0 && (
+      <div class="rs-group" data-cat="veri" id="veri">
+        <h2 class="eyebrow rs-group-label">{t.categories.veri}</h2>
+        <slot />
+      </div>
+    )}
 
     {
       groups.map((group) => (
@@ -358,17 +373,36 @@ const groups = order
     var chips = section.querySelectorAll(".rs-chip");
     var groups = section.querySelectorAll(".rs-group");
 
+    function apply(chip) {
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      groups.forEach(function (g) {
+        g.hidden = f !== "all" && g.getAttribute("data-cat") !== f;
+      });
+      section.classList.toggle("is-filtered", f !== "all");
+    }
+
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        var f = chip.getAttribute("data-filter");
-        chips.forEach(function (c) {
-          c.setAttribute("aria-pressed", c === chip ? "true" : "false");
-        });
-        groups.forEach(function (g) {
-          g.hidden = f !== "all" && g.getAttribute("data-cat") !== f;
-        });
-        section.classList.toggle("is-filtered", f !== "all");
+        apply(chip);
       });
     });
+
+    // A link like /downloads/?konu=veri (or /en/downloads/?topic=veri) opens with that
+    // filter chosen and scrolls to the list. Used in LinkedIn posts (10 Dec 2026).
+    try {
+      var params = new URLSearchParams(location.search);
+      var wanted = params.get("konu") || params.get("topic");
+      if (wanted) {
+        chips.forEach(function (c) {
+          if (c.getAttribute("data-filter") === wanted) {
+            apply(c);
+            section.scrollIntoView({ block: "start" });
+          }
+        });
+      }
+    } catch (e) {}
   })();
 </script>

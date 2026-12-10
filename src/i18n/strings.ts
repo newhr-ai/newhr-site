@@ -163,7 +163,7 @@ export const strings = {
       heading: "Yapay zekâya İK merceğinden bakıyorum.",
       body: [
         "İK’nın günlük temposunda yeni yapay zekâ araçlarını takip etmek, denemek ve hangisinin işinize yarayacağını anlamak için zaman bulmak kolay değil. Ben odağımı buna ayırıyorum. Araçları İK senaryolarında deniyor, öğrendiklerimi süzerek paylaşıyor ve işe yarayanları ekibinizin ihtiyaçlarına birlikte uyarlıyoruz.",
-        "15 yılı aşkın İK kariyerimde TEB’de yetenek yönetimi, eğitim, İK projeleri ve İK iş ortaklığı alanlarında çalıştım. Bank of China Türkiye ve ColendiBank’ta İK fonksiyonlarını sıfırdan kurdum ve yönettim. Bugün bu deneyimle İK ekiplerinin yapay zekâyı kendi işlerinde kullanmasına destek oluyorum.",
+        "15 yılı aşkın İK kariyerimde TEB’de yetenek yönetimi, eğitim, İK projeleri ve İK iş ortaklığı alanlarında çalıştım. Bank of China Turkey ve ColendiBank’ta İK fonksiyonlarını sıfırdan kurdum ve yönettim. Bugün bu deneyimle İK ekiplerinin yapay zekâyı kendi işlerinde kullanmasına destek oluyorum.",
       ],
       name: "Tolga Temtek",
       photoAlt: "Tolga Temtek bir eğitimde, ekranın önünde konuşurken",
@@ -211,8 +211,8 @@ export const strings = {
     },
     downloads: {
       eyebrow: "KAYNAKLAR",
-      title: "Yazdıklarımın kaynağı burada.",
-      sub: "İK ve yapay zekâ üzerine yazarken dayandığım raporlar, araştırmalar, davalar ve mevzuat. Birincil kaynaklar ve onları yorumlayan analizler bir arada, her biri yayımlandığı sayfaya bağlı.",
+      title: "LinkedIn postlarımda kullandığım kaynaklar burada.",
+      sub: "İK ve yapay zekâ üzerine yazarken dayandığım raporlar, araştırmalar, davalar ve mevzuat, her biri yayımlandığı sayfaya bağlı. Kendi topladığım verileri de buradan indirebilirsiniz.",
       // Featured: links out to the assessment (no email gate).
       assessmentEyebrow: "DEĞERLENDİRME",
       assessmentTitle: "İK Yapay Zekâ Hazırlık Değerlendirmesi",
@@ -224,6 +224,7 @@ export const strings = {
       // Slim dataset strip at the bottom of the page; the form opens on click.
       ownData: "Kendi verim",
       stripCta: "İndir →",
+      directCta: "Excel'i indir →",
       formHeading: "E-posta adresiniz",
       nameLabel: "İsim (isteğe bağlı)",
       namePlaceholder: "Adınız",
@@ -241,7 +242,18 @@ export const strings = {
       // The resource list. To add a file later: drop it in public/downloads/,
       // add an entry here (and the EN one), redeploy. `file`/`fileName` are the
       // single source of truth per resource.
+      // `featured`: shown first as a large card with the form already open (10 Dec 2026).
       resources: [
+        {
+          featured: true,
+          big: "6.224",
+          bigNote: "LinkedIn iş ilanı · 14 ülke · son 30 gün",
+          title: "Şirketler İK ekiplerinden yapay zekâyla neler yapmalarını bekliyor?",
+          desc: "383 ilanı tek tek okuduk. 197 İK ilanında şirketin yapay zekâ beklentisini Türkçe özetledik, her biri ilan linkiyle. Tüm ilanların listesi de dosyada.",
+          meta: "Aralık 2026 · Excel · ücretsiz",
+          file: "/downloads/newhrai-6224-linkedin-ik-ilanlari-tr.xlsx",
+          fileName: "newhrai-6224-linkedin-ik-ilanlari-tr.xlsx",
+        },
         {
           title: "Mayıs 2026 · 1426 HR İlanı Datası",
           desc: "Mayıs 2026'da toplanan 1.426 İK ilanının yapılandırılmış verisi.",
@@ -263,6 +275,7 @@ export const strings = {
       // Filter groups. Keys match `category` on each item; the HR question the
       // source answers. Group order lives in Research.astro.
       categories: {
+        veri: "Kendi verilerim",
         risk: "İşe alım ve çalışan kararlarında risk",
         mevzuat: "Mevzuat ve yönetişim",
         getiri: "AI'dan getiri ve iş etkisi",
@@ -396,7 +409,7 @@ export const strings = {
       heading: "I look at AI through an HR lens.",
       body: [
         "In the daily pace of HR, it is hard to find the time to follow new AI tools, try them and work out which ones will actually help. I make that my focus. I test the tools on HR scenarios, distil what I learn, and together we adapt what works to your team's needs.",
-        "In more than 15 years in HR, I worked at TEB, the BNP Paribas joint venture bank in Türkiye, in talent management, training, HR projects and HR business partnering. At Bank of China Türkiye and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
+        "In more than 15 years in HR, I worked at TEB, the BNP Paribas joint venture bank in Türkiye, in talent management, training, HR projects and HR business partnering. At Bank of China Turkey and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
       ],
       name: "Tolga Temtek",
       photoAlt: "Tolga Temtek speaking in front of a screen during a training session",
@@ -444,8 +457,8 @@ export const strings = {
     },
     downloads: {
       eyebrow: "RESOURCES",
-      title: "The sources behind my posts.",
-      sub: "The reports, research, court cases and regulation I rely on when writing about HR and AI. Primary sources and the analyses that interpret them, each linked to where it was published.",
+      title: "The sources behind my LinkedIn posts.",
+      sub: "The reports, research, court cases and regulation I rely on when writing about HR and AI, each linked to where it was published. You can also download the data I collect myself.",
       // Featured: links out to the assessment (no email gate).
       assessmentEyebrow: "ASSESSMENT",
       assessmentTitle: "HR AI Readiness Assessment",
@@ -457,6 +470,7 @@ export const strings = {
       // Slim dataset strip at the bottom of the page; the form opens on click.
       ownData: "My own data",
       stripCta: "Download →",
+      directCta: "Download the Excel →",
       formHeading: "Your email address",
       nameLabel: "Name (optional)",
       namePlaceholder: "Your name",
@@ -474,7 +488,18 @@ export const strings = {
       // The resource list. To add a file later: drop it in public/downloads/,
       // add an entry here (and the TR one), redeploy. `file`/`fileName` are the
       // single source of truth per resource.
+      // `featured`: shown first as a large card with the form already open (10 Dec 2026).
       resources: [
+        {
+          featured: true,
+          big: "6,224",
+          bigNote: "LinkedIn job ads · 14 countries · last 30 days",
+          title: "What do companies expect HR teams to do with AI?",
+          desc: "We read 383 ads one by one. For 197 HR ads, each company's AI expectation is summarised in English, with a link to the ad. The full list of ads is in the file too.",
+          meta: "December 2026 · Excel · free",
+          file: "/downloads/newhrai-6224-linkedin-hr-job-ads-en.xlsx",
+          fileName: "newhrai-6224-linkedin-hr-job-ads-en.xlsx",
+        },
         {
           title: "May 2026 · 1,426 HR Job Postings Dataset",
           desc: "Structured data from 1,426 HR job postings collected in May 2026.",
@@ -496,6 +521,7 @@ export const strings = {
       // Filter groups. Keys match `category` on each item; the HR question the
       // source answers. Group order lives in Research.astro.
       categories: {
+        veri: "My own data",
         risk: "Risk in hiring and employee decisions",
         mevzuat: "Regulation and governance",
         getiri: "Return on AI and business impact",
