@@ -221,6 +221,20 @@ export const strings = {
       assessmentCta: "Değerlendirmeye Başla →",
       // Downloadable, email-gated resources.
       resourcesHeading: "İndirilebilir kaynaklar",
+      // Employee referral prototype (15 Dec 2026): static demo page in
+      // public/downloads/referans-demo/ plus two PDFs. Shown first in the
+      // "veri" group.
+      demo: {
+        meta: "Prototip · Türkçe ve İngilizce · ücretsiz",
+        title: "Çalışan referans portalı: kod yazmadan hazırlanmış bir prototip",
+        desc: "İK, çalışan ve aday ekranlarını tarayıcınızda deneyin. Kendi prototipinizi hazırlamak için rehberi, BT ekibiyle görüşmek için proje dokümanını indirebilirsiniz.",
+        href: "/downloads/referans-demo/",
+        cta: "Demoyu aç →",
+        files: [
+          { label: "Rehber (PDF)", file: "/downloads/newhrai-referans-prototip-rehberi-tr.pdf" },
+          { label: "BT proje dokümanı (PDF)", file: "/downloads/newhrai-referans-bt-dokumani-tr.pdf" },
+        ],
+      },
       // Slim dataset strip at the bottom of the page; the form opens on click.
       ownData: "Kendi verim",
       stripCta: "İndir →",
@@ -467,6 +481,18 @@ export const strings = {
       assessmentCta: "Take the Assessment →",
       // Downloadable, email-gated resources.
       resourcesHeading: "Downloadable resources",
+      // Employee referral prototype (15 Dec 2026), see the TR entry.
+      demo: {
+        meta: "Prototype · English and Turkish · free",
+        title: "Employee referral portal: a prototype built without code",
+        desc: "Try the HR, employee and candidate screens in your browser. Download the guide to build your own prototype and the project document to discuss with IT.",
+        href: "/en/downloads/referral-demo/",
+        cta: "Open the demo →",
+        files: [
+          { label: "Guide (PDF)", file: "/downloads/newhrai-referral-prototype-guide-en.pdf" },
+          { label: "IT project document (PDF)", file: "/downloads/newhrai-referral-it-document-en.pdf" },
+        ],
+      },
       // Slim dataset strip at the bottom of the page; the form opens on click.
       ownData: "My own data",
       stripCta: "Download →",

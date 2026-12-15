@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee referral portal</title>
+<meta name="claude:search" content="Interactive demo of an employee referral portal in Turkish and English, with three switchable views for HR, employees and candidates. HR adds job links, closes vacancies and tracks referrals by status; employees filter open positions by department and copy a job link with a ready message; candidates apply on one consent page. Black and white layout with a teal accent, all data fictional and kept in the visitor's own browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#0A0A0A,#f4f6f6);--teal:#5DE3D3;--soft:light-dark(#f3f5f5,#18262a);--line:light-dark(#d5dada,#2a3a3d);--card:light-dark(#ffffff,#132024);--warn:light-dark(#fff1e0,#3a2a14);--canvas:light-dark(#f4f6f6,#0a1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+@media(min-width:900px){.app{grid-template-columns:248px minmax(0,1fr)}}
+.side{background:#0A0A0A;color:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;z-index:6}
+@media(min-width:900px){.side{height:100vh;padding:24px 18px}}
+.brandbox{display:grid;gap:4px}
+.mark{font-weight:700;font-size:19px;letter-spacing:-.01em;color:inherit;text-decoration:none;display:block}
+.tag{font-size:13px;line-height:1.4;color:#fff}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+@media(min-width:900px){.menu{flex-direction:column;gap:4px}}
+.menu button{font:inherit;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#fff;padding:10px 14px;min-height:44px;border-radius:10px;cursor:pointer;text-align:left}
+.menu button:hover{background:#1c1c1c}
+.menu button[aria-selected=true]{background:#fff;color:#0A0A0A}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff;flex:none}
+.menu button[aria-selected=true] .dot{background:var(--teal)}
+.sidefoot{display:grid;gap:10px}
+@media(min-width:900px){.sidefoot{margin-top:auto}}
+@media(max-width:899px){.sidefoot{grid-template-columns:minmax(0,1fr) auto;align-items:center}.brandbox .tag{display:none}}
+.banner{font-size:13px;line-height:1.4;color:#fff}
+.hbtn{font:inherit;font-size:14px;font-weight:600;border:1px solid #fff;background:transparent;color:#fff;padding:8px 14px;min-height:44px;border-radius:10px;cursor:pointer}
+.content{min-width:0}
+.topbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line);padding:18px max(3vw,16px)}
+h1{font-size:clamp(20px,2.2vw,26px);line-height:1.15;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;font-size:14px;white-space:pre-line}
+.langs{display:flex;gap:4px}
+.langs button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;min-width:46px;border-radius:10px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding:24px max(3vw,16px) 56px}
+.wrap{max-width:1240px;margin:0}
+h2{font-size:22px}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 4px}
+.lead{margin:0 0 22px;max-width:86ch}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label .opt{font-weight:400}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;background:#0A0A0A;color:#fff}
+:root[data-theme=dark] .btn:not(.alt):not(.line){background:#f4f6f6;color:#0A0A0A}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.alt):not(.line){background:#f4f6f6;color:#0A0A0A}}
+.btn.alt{background:var(--teal);color:#0A0A0A}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.jobs{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.job{display:flex;flex-direction:column}
+.job .dept{font-size:15px;font-weight:500;margin:0 0 16px}
+.job .acts{margin-top:auto}
+.share{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.pill.off{background:var(--warn)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td select{padding:6px 8px;font-size:15px;min-width:9em}
+.notice{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:18px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin-top:14px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+.err{font-weight:600;margin-top:14px;background:var(--warn);border-radius:10px;padding:10px 12px}
+.ok,.closed{border-radius:14px;padding:24px;max-width:720px}
+.ok{background:var(--soft)}.closed{background:var(--warn)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0A0A0A;color:#fff;padding:12px 18px;border-radius:10px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+.mail{white-space:pre-wrap;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:170px;flex:1 1 170px}
+.stat b{display:block;font-size:34px;line-height:1.05}
+.note{font-size:14px;margin:10px 0 0}
+a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.subtabs button{font:inherit;font-weight:600;border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;min-height:44px;border-radius:10px;cursor:pointer}
+.subtabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.badge{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:var(--teal);color:#0A0A0A;font-size:13px;line-height:22px}
+.badge:empty{display:none}
+.mailbox summary{font-weight:700;font-size:18px;cursor:pointer;min-height:28px}
+#v-ik .two{align-items:start}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brandbox">
+    <a class="mark" id="home" href="/downloads/">New HR AI</a>
+    <div class="tag" data-t="tagline"></div>
+  </div>
+  <nav role="tablist" id="tabs" class="menu">
+    <button role="tab" id="tab-ik" data-v="ik"><span class="dot"></span><span data-t="tabHR"></span></button>
+    <button role="tab" id="tab-calisan" data-v="calisan"><span class="dot"></span><span data-t="tabEmp"></span></button>
+    <button role="tab" id="tab-aday" data-v="aday"><span class="dot"></span><span data-t="tabCand"></span></button>
+  </nav>
+  <div class="sidefoot">
+    <span class="banner" data-t="banner"></span>
+    <button class="hbtn" type="button" id="reset" data-t="reset"></button>
+  </div>
+</aside>
+<div class="content">
+<div class="topbar">
+  <div>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
+  <div class="langs" role="group" aria-label="Dil / Language">
+    <button type="button" id="lang-tr" data-lang="tr">TR</button>
+    <button type="button" id="lang-en" data-lang="en">EN</button>
+  </div>
+</div>
+<main>
+<div class="wrap">
+
+<section id="v-ik" hidden>
+  <h2 data-t="hrH"></h2>
+  <p class="lead" data-t="hrLead"></p>
+  <div class="stats" id="stats"></div>
+  <div class="subtabs" role="tablist">
+    <button role="tab" type="button" id="sub-jobs" data-sub="ik" data-t="subJobs"></button>
+    <button role="tab" type="button" id="sub-refs" data-sub="ik-referans"><span data-t="subRefs"></span> <span class="badge" id="newBadge"></span></button>
+  </div>
+  <div id="p-jobs" class="grid two">
+    <div class="grid">
+      <form class="card" id="addJob" novalidate>
+        <h3 data-t="addH"></h3>
+        <label for="jUrl"><span data-t="fUrl"></span> <span class="opt" data-t="fUrlHint"></span></label>
+        <input id="jUrl" type="url" placeholder="https://">
+        <label for="jTitle" data-t="fTitle"></label>
+        <input id="jTitle" type="text">
+        <label for="jDept" data-t="fDept"></label>
+        <input id="jDept" type="text" list="deptList">
+        <datalist id="deptList"></datalist>
+        <div class="row" style="margin-top:16px"><button class="btn" type="submit" data-t="addBtn"></button></div>
+      </form>
+      <details class="card mailbox">
+        <summary data-t="mailH"></summary>
+        <p style="margin:10px 0 0" data-t="mailLead"></p>
+        <div class="mail" id="mailText"></div>
+        <button class="btn line" type="button" id="copyMail" data-t="copyText"></button>
+      </details>
+    </div>
+    <div class="card">
+      <h3 data-t="jobsH"></h3>
+      <div class="scroll"><table class="stack" id="jobTable"></table></div>
+    </div>
+  </div>
+  <div id="p-refs" class="card" hidden>
+    <h3 data-t="refsH"></h3>
+    <p style="margin:0 0 8px;font-size:15px" data-t="refsNote"></p>
+    <div class="scroll"><table class="stack" id="refTable"></table></div>
+  </div>
+</section>
+
+<section id="v-calisan" hidden>
+  <h2 data-t="empH"></h2>
+  <p class="lead" data-t="empLead"></p>
+  <div class="chips" id="chips" role="group"></div>
+  <div class="jobs" id="jobCards"></div>
+</section>
+
+<section id="v-aday" hidden>
+  <div id="candBox"></div>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const KEY = 'nhr-referans-demo-v3';
+const LKEY = 'nhr-referans-lang';
+
+const T = {
+  tr: {
+    tagline: 'İK liderlerinin yapay zekâ kapasitesini geliştiriyoruz.',
+    title: 'Çalışan referans portalı', sub: 'İnsan kaynakları iş ilanını ekler, çalışan linki paylaşır, aday kendi bilgileriyle başvurur.\nÜç rol arasında geçiş yaparak akışı uçtan uca deneyin.',
+    reset: 'Demoyu sıfırla', tabHR: 'İK', tabEmp: 'Çalışan', tabCand: 'Aday', banner: 'Demo ortamı · Yalnızca örnek bilgiler kullanın.',
+    hrH: 'İK paneli', hrLead: 'Açık pozisyonların linkini ekleyin, çalışanlara duyurun, gelen referansları tek listede takip edin.',
+    subJobs: 'İlanlar', subRefs: 'Gelen referanslar',
+    stOpen: 'Açık pozisyonlar', stRefs: 'Gelen referanslar', stNew: 'Yeni',
+    addH: 'İlan ekle', fUrl: 'İlan linki', fUrlHint: '(ATS, LinkedIn ya da kariyer sayfası)', fTitle: 'Pozisyon adı', fDept: 'Departman', addBtn: 'İlanı portala ekle',
+    addMiss: 'Link, pozisyon adı ve departman gerekli.', addBadUrl: 'Geçerli bir link girin (https:// ile başlayan).', added: 'İlan portala eklendi.',
+    mailH: 'Çalışanlara duyuru', mailLead: 'Haftalık e-postanıza ekleyebileceğiniz hazır metin. Demo e-posta göndermez.', copyText: 'Metni kopyala', mailCopied: 'Duyuru metni kopyalandı.',
+    mail: n => 'Konu: Bu haftanın açık pozisyonları\n\nMerhaba,\nŞirketimizde şu an ' + n + ' açık pozisyon var. Çevrenizde uygun birini tanıyorsanız referans portalından ilgili ilanın bağlantısını kopyalayıp ona gönderebilirsiniz.\n\nReferans portalı: ',
+    mailEnd: '\n\nTeşekkürler,\nİnsan Kaynakları',
+    jobsH: 'İlanlar', thPos: 'Pozisyon', thDept: 'Departman', thState: 'Durum', thRefs: 'Referans', open: 'Açık', closed: 'Kapalı', close: 'İlanı kapat', reopen: 'Yeniden aç',
+    closedT: 'İlan kapatıldı. Eski bağlantılar kapanış mesajı gösterir.', reopenedT: 'İlan yeniden açıldı.',
+    refsH: 'Gelen referanslar', refsNote: '"Adayın belirttiği referans" bilgisi adayın beyanıdır, doğrulanmamıştır.',
+    thDate: 'Tarih', thCand: 'Aday', thRef: 'Adayın belirttiği referans', thRel: 'İlişki', thContact: 'İletişim', thCv: 'CV', thStatus: 'Durum', noCv: 'Yok', noRefs: 'Henüz referans yok.', statusT: 'Durum güncellendi.',
+    st: ['Yeni', 'İncelendi', 'İletişime geçildi'],
+    empH: 'Açık pozisyonlar', empLead: 'Uygun birini tanıyorsanız ilan bağlantısını ona gönderin. Adayın bilgilerini siz girmiyorsunuz; başvuruyu aday kendisi yapıyor.',
+    all: 'Tümü', suggest: 'Birini önermek istiyorum', msgL: 'Gönderebileceğiniz hazır mesaj', copyLink: 'Mesajı ve bağlantıyı kopyala', preview: 'Adayın göreceği sayfa',
+    sendHint: 'WhatsApp, e-posta ya da LinkedIn: istediğiniz yerden gönderin. Demoda başvurular yalnızca bu tarayıcıda görünür, başka cihazla eşitlenmez.', copied: 'Mesaj ve bağlantı kopyalandı.', noJobs: 'Bu departmanda açık pozisyon yok.',
+    msg: j => 'Merhaba, çalıştığım şirkette sana uygun olabileceğini düşündüğüm bir pozisyon açıldı: ' + j + '. İlgilenirsen bu bağlantıdan başvurabilirsin. Başvururken beni referans olarak yazman yeterli.\n',
+    candH: 'Aday sayfası', candPick: 'Aday bu sayfaya çalışanın gönderdiği bağlantıyla gelir. Demoda bir ilan seçerek adayın gördüğü sayfayı açabilirsiniz.',
+    closedH: 'Bu pozisyon kapandı', closedP: j => j + ' ilanı için başvuru artık alınmıyor. İlginiz için teşekkür ederiz.',
+    okH: 'Başvurunuz alındı', okP: j => 'Bilgileriniz ' + j + ' pozisyonu için İK ekibine iletildi. Teşekkür ederiz.', seeHR: 'Demo: İK panelinde gör', again: 'Yeni başvuru',
+    intro: 'Bir tanıdığınız sizi bu pozisyon için önerdi. Kısa formu doldurmanız yeterli.', fullAd: 'İlanın tamamı', aboutJob: 'Pozisyon hakkında', sampleNote: 'Örnek ilan metni, kurgusaldır.',
+    cName: 'Adınız soyadınız', cRef: 'Sizi yönlendiren çalışanın adı soyadı', cRel: 'Nereden tanışıyorsunuz?', pick: 'Seçin',
+    cMail: 'E-posta', cMailHint: '(e-posta ya da telefondan en az biri)', cPhone: 'Telefon', cCv: 'CV', cCvHint: '(isteğe bağlı; demoda örnek CV seçilir, dosya yüklenmez)', noCvOpt: 'CV eklemeden devam et',
+    rels: ['Birlikte çalıştık', 'Birlikte eğitim aldık', 'Profesyonel çevremden tanıyorum', 'Arkadaşım', 'Ailemden biri veya akrabam', 'Diğer', 'Belirtmek istemiyorum'],
+    cvs: ['Örnek CV 1 (Satış)', 'Örnek CV 2 (Finans)', 'Örnek CV 3 (Teknoloji)'],
+    privH: 'Aydınlatma metni (Demo)', priv: 'Bu demo, çalışan yönlendirmesiyle yapılan bir başvurunun nasıl işlediğini göstermek amacıyla hazırlanmıştır. Bilgiler yalnızca tarayıcınızda tutulur ve herhangi bir kuruma iletilmez. Lütfen gerçek kişisel bilgilerinizi girmeyin.',
+    consent: 'Açık rıza (Demo): Örnek bilgilerimin bu demo kapsamında işlenmesine izin veriyorum.', send: 'Başvuruyu gönder',
+    miss: 'Eksik: ', mName: 'adınız soyadınız', mRef: 'sizi yönlendiren çalışan', mRel: 'nereden tanıştığınız', mContact: 'e-posta ya da telefon', mMail: 'geçerli bir e-posta', mOk: 'açık rıza onayı',
+    resetT: 'Demo sıfırlandı.', copyFail: 'Kopyalanamadı. Metni elle seçip kopyalayın.'
+  },
+  en: {
+    tagline: 'Developing the AI capabilities of HR leaders.',
+    title: 'Employee referral portal', sub: 'HR adds the job post, employees share the link, candidates apply with their own details.\nSwitch between the three roles to try the flow end to end.',
+    reset: 'Reset demo', tabHR: 'HR', tabEmp: 'Employee', tabCand: 'Candidate', banner: 'Demo environment · Use sample details only.',
+    hrH: 'HR panel', hrLead: 'Add links to open positions, announce them to employees, and track incoming referrals in one list.',
+    subJobs: 'Jobs', subRefs: 'Incoming referrals',
+    stOpen: 'Open positions', stRefs: 'Incoming referrals', stNew: 'New',
+    addH: 'Add a job', fUrl: 'Job link', fUrlHint: '(ATS, LinkedIn or careers page)', fTitle: 'Position title', fDept: 'Department', addBtn: 'Add job to portal',
+    addMiss: 'Link, position title and department are required.', addBadUrl: 'Enter a valid link (starting with https://).', added: 'Job added to the portal.',
+    mailH: 'Announcement to employees', mailLead: 'Ready text for your weekly email. The demo sends no emails.', copyText: 'Copy text', mailCopied: 'Announcement text copied.',
+    mail: n => 'Subject: This week\'s open positions\n\nHello,\nWe currently have ' + n + ' open positions. If you know someone suitable, copy the job link from the referral portal and send it to them.\n\nReferral portal: ',
+    mailEnd: '\n\nThank you,\nHuman Resources',
+    jobsH: 'Jobs', thPos: 'Position', thDept: 'Department', thState: 'Status', thRefs: 'Referrals', open: 'Open', closed: 'Closed', close: 'Close job', reopen: 'Reopen',
+    closedT: 'Job closed. Old links now show a closing message.', reopenedT: 'Job reopened.',
+    refsH: 'Incoming referrals', refsNote: '"Referrer named by candidate" is the candidate\'s own statement and is not verified.',
+    thDate: 'Date', thCand: 'Candidate', thRef: 'Referrer named by candidate', thRel: 'Relationship', thContact: 'Contact', thCv: 'CV', thStatus: 'Status', noCv: 'None', noRefs: 'No referrals yet.', statusT: 'Status updated.',
+    st: ['New', 'Reviewed', 'Contacted'],
+    empH: 'Open positions', empLead: 'If you know someone suitable, send them the job link. You do not enter their details; the candidate applies themselves.',
+    all: 'All', suggest: 'I want to recommend someone', msgL: 'Ready message you can send', copyLink: 'Copy message and link', preview: 'Page the candidate sees',
+    sendHint: 'WhatsApp, email or LinkedIn: send it wherever you like. In the demo, applications appear only in this browser and do not sync to other devices.', copied: 'Message and link copied.', noJobs: 'No open positions in this department.',
+    msg: j => 'Hi, a position opened at my company that I think could suit you: ' + j + '. If you are interested, you can apply through this link. Just name me as your referrer when you apply.\n',
+    candH: 'Candidate page', candPick: 'Candidates arrive here through the link an employee sends. In the demo, pick a job to open the page the candidate sees.',
+    closedH: 'This position is closed', closedP: j => 'Applications for ' + j + ' are no longer accepted. Thank you for your interest.',
+    okH: 'Application received', okP: j => 'Your details were sent to the HR team for the ' + j + ' position. Thank you.', seeHR: 'Demo: see it in the HR panel', again: 'New application',
+    intro: 'Someone you know recommended you for this position. Just fill in the short form.', fullAd: 'Full job post', aboutJob: 'About the role', sampleNote: 'Sample job text, fictional.',
+    cName: 'Your full name', cRef: 'Full name of the employee who referred you', cRel: 'How do you know each other?', pick: 'Choose',
+    cMail: 'Email', cMailHint: '(at least one of email or phone)', cPhone: 'Phone', cCv: 'CV', cCvHint: '(optional; in the demo you pick a sample CV, no file is uploaded)', noCvOpt: 'Continue without a CV',
+    rels: ['We worked together', 'We studied together', 'From my professional network', 'A friend', 'A family member or relative', 'Other', 'Prefer not to say'],
+    cvs: ['Sample CV 1 (Sales)', 'Sample CV 2 (Finance)', 'Sample CV 3 (Technology)'],
+    privH: 'Privacy notice (Demo)', priv: 'This demo shows how an application made through an employee referral works. Data is kept only in your browser and is not sent to any organisation. Please do not enter real personal information.',
+    consent: 'Explicit consent (Demo): I agree to my sample details being processed within this demo.', send: 'Submit application',
+    miss: 'Missing: ', mName: 'your full name', mRef: 'the employee who referred you', mRel: 'relationship', mContact: 'email or phone', mMail: 'a valid email', mOk: 'consent',
+    resetT: 'Demo reset.', copyFail: 'Could not copy. Select the text and copy it manually.'
+  }
+};
+
+const seed = () => ({
+  jobs: [
+    { id: 'j1', title: { tr: 'Satış Uzmanı', en: 'Sales Specialist' }, dept: { tr: 'Satış', en: 'Sales' }, url: '', desc: { tr: 'Kurumsal müşteri portföyünü büyütecek, saha ziyaretleri ve teklif süreçlerini yönetecek bir satış uzmanı arıyoruz. En az 3 yıl B2B satış deneyimi.', en: 'We are looking for a sales specialist to grow the corporate client portfolio and manage field visits and proposals. At least 3 years of B2B sales experience.' }, open: true },
+    { id: 'j2', title: { tr: 'Kıdemli Muhasebe Uzmanı', en: 'Senior Accounting Specialist' }, dept: { tr: 'Finans', en: 'Finance' }, url: '', desc: { tr: 'Ay sonu kapanış, mutabakat ve raporlama süreçlerini yürütecek kıdemli bir muhasebe uzmanı arıyoruz. En az 5 yıl deneyim.', en: 'We are looking for a senior accounting specialist to run month-end close, reconciliations and reporting. At least 5 years of experience.' }, open: true },
+    { id: 'j3', title: { tr: 'Veri Analisti', en: 'Data Analyst' }, dept: { tr: 'Teknoloji', en: 'Technology' }, url: '', desc: { tr: 'İK ve satış verilerinden düzenli raporlar ve panolar hazırlayacak bir veri analisti arıyoruz. SQL ve bir görselleştirme aracı bilgisi.', en: 'We are looking for a data analyst to build regular reports and dashboards from HR and sales data. SQL and a visualisation tool required.' }, open: true }
+  ],
+  refs: [
+    { id: 'r1', jobId: 'j1', name: 'Deniz Kaya', email: 'deniz.kaya@ornek.com', phone: '', cv: 0, referrer: 'Ece Demir', rel: 0, status: 0, at: '2026-12-14' },
+    { id: 'r2', jobId: 'j3', name: 'Can Yıldız', email: '', phone: '0555 000 00 00', cv: 2, referrer: 'Mert Aydın', rel: 1, status: 1, at: '2026-12-12' },
+    { id: 'r3', jobId: 'j1', name: 'Selin Arslan', email: 'selin.arslan@ornek.com', phone: '', cv: -1, referrer: 'Ece Demir', rel: 2, status: 2, at: '2026-12-10' }
+  ],
+  n: 4
+});
+
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let db;
+try { const s = JSON.parse(store.get(KEY)); db = s && Array.isArray(s.jobs) && Array.isArray(s.refs) ? s : seed(); } catch (e) { db = seed(); }
+const save = () => store.set(KEY, JSON.stringify(db));
+const reload = () => { try { const s2 = JSON.parse(store.get(KEY)); if (s2 && Array.isArray(s2.jobs) && Array.isArray(s2.refs)) db = s2; } catch (e) {} };
+let lang = document.documentElement.dataset.pageLang === 'en' ? 'en' : 'tr';
+const t = k => T[lang][k];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const loc = v => v && typeof v === 'object' ? (v[lang] || v.tr) : v;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fmt = d => { const [y, m, g] = d.split('-'); return g + '.' + m + '.' + y; };
+const job = id => db.jobs.find(j => j.id === id);
+const base = () => location.href.split('#')[0];
+const jobLink = j => base() + '#aday-' + j.id;
+const jname = j => loc(j.title) + ' (' + loc(j.dept) + ')';
+const shareMsg = j => t('msg')(jname(j)) + jobLink(j);
+
+let toastT;
+const toast = s => { const el = $('toast'); el.textContent = s; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2600); };
+const copy = (text, done) => {
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); toast(ok ? done : t('copyFail')); };
+  try { navigator.clipboard.writeText(text).then(() => toast(done), fallback); } catch (e) { fallback(); }
+};
+
+let dept = null, openShare = null, candDone = null;
+
+function renderIK() {
+  const open = db.jobs.filter(j => j.open);
+  const cnt = s => db.refs.filter(r => r.status === s).length;
+  $('stats').innerHTML = [[t('stOpen'), open.length], [t('stRefs'), db.refs.length], [t('stNew'), cnt(0)]].map(([l, v]) => '<div class="stat"><b>' + v + '</b>' + l + '</div>').join('');
+  $('deptList').innerHTML = [...new Set(db.jobs.map(j => loc(j.dept)))].map(d => '<option value="' + esc(d) + '">').join('');
+  $('jobTable').innerHTML = '<thead><tr><th>' + t('thPos') + '</th><th>' + t('thDept') + '</th><th>' + t('thState') + '</th><th>' + t('thRefs') + '</th><th></th></tr></thead><tbody>' +
+    db.jobs.map(j => '<tr><td>' + esc(loc(j.title)) + '</td><td>' + esc(loc(j.dept)) + '</td><td><span class="pill' + (j.open ? '' : ' off') + '">' + t(j.open ? 'open' : 'closed') + '</span></td><td>' +
+      db.refs.filter(r => r.jobId === j.id).length + '</td><td><button class="btn line" type="button" data-toggle="' + j.id + '">' + t(j.open ? 'close' : 'reopen') + '</button></td></tr>').join('') + '</tbody>';
+  const refs = [...db.refs].sort((a, b) => b.at.localeCompare(a.at) || b.id.localeCompare(a.id));
+  $('refTable').innerHTML = refs.length ? '<thead><tr><th>' + t('thDate') + '</th><th>' + t('thCand') + '</th><th>' + t('thPos') + '</th><th>' + t('thRef') + '</th><th>' + t('thRel') + '</th><th>' + t('thContact') + '</th><th>' + t('thCv') + '</th><th>' + t('thStatus') + '</th></tr></thead><tbody>' +
+    refs.map(r => { const j = job(r.jobId); return '<tr><td>' + fmt(r.at) + '</td><td>' + esc(r.name) + '</td><td>' + esc(j ? loc(j.title) : '') + '</td><td>' + esc(r.referrer) + '</td><td>' + esc(t('rels')[r.rel] || '') + '</td><td>' +
+      esc([r.email, r.phone].filter(Boolean).join(', ')) + '</td><td>' + esc(r.cv >= 0 ? t('cvs')[r.cv] : t('noCv')) + '</td><td><select aria-label="' + esc(t('thStatus') + ': ' + r.name) + '" data-ref="' + r.id + '">' +
+      t('st').map((s, i) => '<option value="' + i + '"' + (i === r.status ? ' selected' : '') + '>' + s + '</option>').join('') + '</select></td></tr>'; }).join('') + '</tbody>'
+    : '<tbody><tr><td>' + t('noRefs') + '</td></tr></tbody>';
+  $('newBadge').textContent = cnt(0) || '';
+  $('mailText').textContent = t('mail')(open.length) + base() + '#calisan' + t('mailEnd');
+}
+
+function renderCalisan() {
+  const open = db.jobs.filter(j => j.open);
+  const depts = [...new Set(open.map(j => loc(j.dept)))];
+  if (dept && !depts.includes(dept)) dept = null;
+  $('chips').setAttribute('aria-label', t('thDept'));
+  $('chips').innerHTML = ['', ...depts].map(d => '<button class="chip" type="button" aria-pressed="' + ((d || null) === dept) + '" data-dept="' + esc(d) + '">' + esc(d || t('all')) + '</button>').join('');
+  const list = open.filter(j => !dept || loc(j.dept) === dept);
+  $('jobCards').innerHTML = list.length ? list.map(j => '<div class="card job"><h3>' + esc(loc(j.title)) + '</h3><p class="dept">' + esc(loc(j.dept)) + '</p><div class="acts">' +
+    (openShare === j.id
+      ? '<div class="share"><label for="msg-' + j.id + '">' + t('msgL') + '</label><textarea id="msg-' + j.id + '" readonly>' + esc(shareMsg(j)) + '</textarea><div class="row" style="margin-top:12px"><button class="btn alt" type="button" data-copy="' + j.id + '">' + t('copyLink') + '</button><button class="btn line" type="button" data-preview="' + j.id + '">' + t('preview') + '</button></div><p class="note">' + t('sendHint') + '</p></div>'
+      : '<button class="btn" type="button" data-suggest="' + j.id + '">' + t('suggest') + '</button>') + '</div></div>').join('')
+    : '<p>' + t('noJobs') + '</p>';
+}
+
+function renderAday(jid) {
+  const j = jid && job(jid);
+  const box = $('candBox');
+  if (!j) {
+    box.innerHTML = '<h2>' + t('candH') + '</h2><p class="lead">' + t('candPick') + '</p><div class="row">' +
+      db.jobs.filter(x => x.open).map(x => '<button class="btn line" type="button" data-preview="' + x.id + '">' + esc(loc(x.title)) + '</button>').join('') + '</div>';
+    return;
+  }
+  if (!j.open) { box.innerHTML = '<div class="closed"><h2>' + t('closedH') + '</h2><p style="margin:0">' + esc(t('closedP')(loc(j.title))) + '</p></div>'; return; }
+  if (candDone === j.id) {
+    box.innerHTML = '<div class="ok"><h2>' + t('okH') + '</h2><p>' + esc(t('okP')(loc(j.title))) + '</p><div class="row"><button class="btn" type="button" data-go="ik-referans">' + t('seeHR') + '</button><button class="btn line" type="button" data-again="' + j.id + '">' + t('again') + '</button></div></div>';
+    return;
+  }
+  const opts = (arr, first) => '<option value="">' + first + '</option>' + arr.map((x, i) => '<option value="' + i + '">' + esc(x) + '</option>').join('');
+  box.innerHTML = '<div class="grid half"><div><h2>' + esc(loc(j.title)) + '</h2><p style="margin:0 0 10px;font-weight:500">' + esc(loc(j.dept)) + '</p><p>' + t('intro') + '</p>' + (j.desc ? '<div class="notice" style="margin-top:0"><strong>' + t('aboutJob') + '</strong><br>' + esc(loc(j.desc)) + '</div>' : '') + (j.url ? '<p><a href="' + esc(j.url) + '" target="_blank" rel="noopener">' + t('fullAd') + '</a></p>' : '') + '<p class="note">' + t('sampleNote') + '</p></div>' +
+    '<form class="card" id="candForm" novalidate>' +
+    '<label for="cName">' + t('cName') + '</label><input id="cName" autocomplete="name">' +
+    '<label for="cRef">' + t('cRef') + '</label><input id="cRef">' +
+    '<label for="cRel">' + t('cRel') + '</label><select id="cRel">' + opts(t('rels'), t('pick')) + '</select>' +
+    '<label for="cMail">' + t('cMail') + ' <span class="opt">' + t('cMailHint') + '</span></label><input id="cMail" type="email" autocomplete="email">' +
+    '<label for="cPhone">' + t('cPhone') + '</label><input id="cPhone" type="tel" autocomplete="tel">' +
+    '<label for="cCv">' + t('cCv') + ' <span class="opt">' + t('cCvHint') + '</span></label><select id="cCv">' + opts(t('cvs'), t('noCvOpt')) + '</select>' +
+    '<div class="notice"><strong>' + t('privH') + '</strong><br>' + t('priv') + '</div>' +
+    '<label class="check" for="cOk"><input type="checkbox" id="cOk"><span>' + t('consent') + '</span></label>' +
+    '<div class="err" id="cErr" tabindex="-1" hidden></div>' +
+    '<div class="row" style="margin-top:16px"><button class="btn" type="submit">' + t('send') + '</button></div></form></div>';
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  $('home').href = lang === 'en' ? '/en/downloads/' : '/downloads/';
+  document.title = t('title');
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  $('tabs').setAttribute('aria-label', lang === 'tr' ? 'Rol' : 'Role');
+  $('lang-tr').setAttribute('aria-pressed', lang === 'tr');
+  $('lang-en').setAttribute('aria-pressed', lang === 'en');
+}
+
+function show() {
+  const h = location.hash.slice(1);
+  let v = 'ik', jid = null;
+  let sub = 'jobs';
+  if (h === 'ik-referans') sub = 'refs';
+  if (h === 'calisan') v = 'calisan';
+  else if (h === 'aday') v = 'aday';
+  else if (h.startsWith('aday-')) { v = 'aday'; jid = h.slice(5); }
+  for (const x of ['ik', 'calisan', 'aday']) { $('v-' + x).hidden = x !== v; $('tab-' + x).setAttribute('aria-selected', x === v); }
+  $('p-jobs').hidden = sub !== 'jobs'; $('p-refs').hidden = sub !== 'refs';
+  $('sub-jobs').setAttribute('aria-selected', sub === 'jobs'); $('sub-refs').setAttribute('aria-selected', sub === 'refs');
+  if (v === 'ik') renderIK(); else if (v === 'calisan') renderCalisan(); else renderAday(jid);
+}
+const go = h => { if (location.hash === '#' + h) show(); else location.hash = h; window.scrollTo(0, 0); };
+
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { candDone = null; go(b.dataset.v); } });
+$('reset').addEventListener('click', () => { db = seed(); save(); dept = null; openShare = null; candDone = null; show(); toast(t('resetT')); });
+const FIELDS = ['cName', 'cRef', 'cRel', 'cMail', 'cPhone', 'cCv'];
+for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => {
+  const next = b.dataset.lang; if (next === lang) return;
+  const keep = {}; for (const id of FIELDS) if ($(id)) keep[id] = $(id).value;
+  const ok = $('cOk')?.checked;
+  if (dept) { const j = db.jobs.find(x => loc(x.dept) === dept); lang = next; dept = j ? loc(j.dept) : null; } else lang = next;
+  store.set(LKEY, lang); applyLang(); show();
+  for (const id of FIELDS) if ($(id) && id in keep) $(id).value = keep[id];
+  if ($('cOk') && ok) $('cOk').checked = true;
+});
+
+$('addJob').addEventListener('submit', e => {
+  e.preventDefault();
+  const url = $('jUrl').value.trim(), title = $('jTitle').value.trim(), d = $('jDept').value.trim();
+  if (!url || !title || !d) { toast(t('addMiss')); return; }
+  if (!/^https?:\/\/\S+\.\S+/.test(url)) { toast(t('addBadUrl')); return; }
+  reload();
+  db.jobs.unshift({ id: 'j' + (db.n++), title, dept: d, url, open: true });
+  save(); e.target.reset(); renderIK(); toast(t('added'));
+});
+$('copyMail').addEventListener('click', () => copy($('mailText').textContent, t('mailCopied')));
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.toggle) { reload(); const j = job(d.toggle); j.open = !j.open; save(); renderIK(); toast(t(j.open ? 'reopenedT' : 'closedT')); }
+  else if ('dept' in d) { dept = d.dept || null; openShare = null; renderCalisan(); }
+  else if (d.suggest) { openShare = d.suggest; renderCalisan(); $('msg-' + d.suggest)?.focus(); }
+  else if (d.copy) copy(shareMsg(job(d.copy)), t('copied'));
+  else if (d.preview) { candDone = null; go('aday-' + d.preview); }
+  else if (d.go) { candDone = null; go(d.go); }
+  else if (d.sub) go(d.sub);
+  else if (d.again) { candDone = null; renderAday(d.again); }
+});
+
+document.addEventListener('change', e => {
+  const s = e.target.closest('select[data-ref]'); if (!s) return;
+  reload(); const r = db.refs.find(x => x.id === s.dataset.ref); if (r) { r.status = +s.value; save(); renderIK(); toast(t('statusT')); }
+});
+
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'candForm') return;
+  e.preventDefault();
+  const jid = location.hash.slice(6);
+  const v = id => $(id).value.trim();
+  const miss = [];
+  if (!v('cName')) miss.push(t('mName'));
+  if (!v('cRef')) miss.push(t('mRef'));
+  if (v('cRel') === '') miss.push(t('mRel'));
+  if (!v('cMail') && !v('cPhone')) miss.push(t('mContact'));
+  else if (v('cMail') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('cMail'))) miss.push(t('mMail'));
+  if (!$('cOk').checked) miss.push(t('mOk'));
+  const err = $('cErr');
+  if (miss.length) { err.textContent = t('miss') + miss.join(', ') + '.'; err.hidden = false; err.focus(); return; }
+  reload(); const j = job(jid); if (!j || !j.open) { show(); return; }
+  db.refs.push({ id: 'r' + (db.n++), jobId: jid, name: v('cName'), email: v('cMail'), phone: v('cPhone'), cv: v('cCv') === '' ? -1 : +v('cCv'), referrer: v('cRef'), rel: +v('cRel'), status: 0, at: today() });
+  save(); candDone = jid; renderAday(jid);
+});
+
+window.addEventListener('hashchange', show);
+window.addEventListener('storage', e => { if (e.key === KEY) { reload(); show(); } });
+applyLang();
+show();
+}
+</script>
+</body>
+</html>

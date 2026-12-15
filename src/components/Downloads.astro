@@ -32,7 +32,20 @@ const webhook =
        without an email form (Tolga, 10 Dec 2026; the old email gate and its script
        are no longer used). The assessment block was
        removed from this page on 5 Oct 2026 (its strings stay in downloads.*). -->
-  <Research lang={lang} dataCount={t.resources.length}>
+  <Research lang={lang} dataCount={t.resources.length + 1}>
+      <div class="dl-card dl-demo">
+        <div class="dl-demo-body">
+          <p class="dl-demo-meta">{t.demo.meta}</p>
+          <h3 class="dl-demo-title">{t.demo.title}</h3>
+          <p class="dl-demo-desc">{t.demo.desc}</p>
+          <div class="dl-demo-actions">
+            <a class="dl-submit dl-demo-cta" href={t.demo.href} target="_blank" rel="noopener">{t.demo.cta}</a>
+            {t.demo.files.map((f) => (
+              <a class="dl-open" href={f.file} target="_blank" rel="noopener">{f.label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
       {
         t.resources.map((res) => (
           <div
@@ -405,6 +418,61 @@ const webhook =
 
   .dl-download:hover {
     opacity: 0.9;
+  }
+
+  /* Referral prototype card (15 Dec 2026). Sentence-case meta, no eyebrow. */
+  .dl-demo-body {
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  .dl-demo-meta {
+    margin-bottom: 0.6rem;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    color: var(--color-ink);
+  }
+
+  .dl-demo-title {
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+
+    color: var(--color-ink);
+  }
+
+  .dl-demo-desc {
+    margin-top: 0.6rem;
+    max-width: 38rem;
+
+    font-size: 0.98rem;
+    line-height: 1.55;
+
+    color: var(--color-ink);
+  }
+
+  .dl-demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+
+    margin-top: 1.4rem;
+  }
+
+  .dl-demo-cta {
+    width: auto;
+    padding-inline: 1.4rem;
+
+    text-decoration: none;
+  }
+
+  @media (max-width: 700px) {
+    .dl-demo-body {
+      padding: 1.5rem 1.25rem 1.75rem;
+    }
   }
 
 </style>
