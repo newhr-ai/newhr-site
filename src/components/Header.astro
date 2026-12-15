@@ -6,10 +6,14 @@ interface Props {
 }
 
 const { lang = "tr" } = Astro.props;
-const trHref = "/";
-const enHref = "/en/";
+// TR/EN toggle keeps the visitor on the same page in the other language
+// (15 Dec 2026). Every page has a pair: / <-> /en/, /downloads/ <-> /en/downloads/ ...
+const rawPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
+const basePath = rawPath === "/en/" ? "/" : rawPath.startsWith("/en/") ? rawPath.slice(3) : rawPath;
+const trHref = basePath;
+const enHref = basePath === "/" ? "/en/" : "/en" + basePath;
 const t = strings[lang].nav;
-const home = lang === "en" ? enHref : trHref;
+const home = lang === "en" ? "/en/" : "/";
 const resourcesHref = lang === "en" ? "/en/downloads/" : "/downloads/";
 const logo = "/logos/newhrai-logo_for-dark-bg.svg";
 ---

@@ -97,6 +97,7 @@ a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
 .back{color:#fff;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:block;margin-bottom:14px}
+@media(max-width:899px){.side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 14px;position:static;padding:14px 16px}.brandbox{grid-row:1;grid-column:1}.sidefoot{display:contents}.back{grid-row:1;grid-column:2;margin:0;white-space:nowrap}.menu{grid-row:2;grid-column:1/-1}.banner{grid-row:3;grid-column:1;font-size:13px}.hbtn{grid-row:3;grid-column:2;white-space:nowrap;min-height:40px;padding:6px 14px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -198,7 +199,7 @@ const T = {
   tr: {
     tagline: 'İK liderlerinin yapay zekâ kapasitesini geliştiriyoruz.',
     title: 'Çalışan referans portalı', sub: 'İnsan kaynakları iş ilanını ekler, çalışan linki paylaşır, aday kendi bilgileriyle başvurur.\nÜç rol arasında geçiş yaparak akışı uçtan uca deneyin.',
-    reset: 'Demoyu sıfırla', tabHR: 'İK', tabEmp: 'Çalışan', tabCand: 'Aday', banner: 'Demo ortamı · Yalnızca örnek bilgiler kullanın.',
+    reset: 'Demoyu sıfırla', tabHR: 'İK', tabEmp: 'Çalışan', tabCand: 'Aday', banner: 'Demo ortamı. Yalnızca örnek bilgiler kullanın.',
     hrH: 'İK paneli', hrLead: 'Açık pozisyonların linkini ekleyin, çalışanlara duyurun, gelen referansları tek listede takip edin.',
     subJobs: 'İlanlar', subRefs: 'Gelen referanslar',
     stOpen: 'Açık pozisyonlar', stRefs: 'Gelen referanslar', stNew: 'Yeni',
@@ -232,7 +233,7 @@ const T = {
   en: {
     tagline: 'Developing the AI capabilities of HR leaders.',
     title: 'Employee referral portal', sub: 'HR adds the job post, employees share the link, candidates apply with their own details.\nSwitch between the three roles to try the flow end to end.',
-    reset: 'Reset demo', tabHR: 'HR', tabEmp: 'Employee', tabCand: 'Candidate', banner: 'Demo environment · Use sample details only.',
+    reset: 'Reset demo', tabHR: 'HR', tabEmp: 'Employee', tabCand: 'Candidate', banner: 'Demo environment. Use sample details only.',
     hrH: 'HR panel', hrLead: 'Add links to open positions, announce them to employees, and track incoming referrals in one list.',
     subJobs: 'Jobs', subRefs: 'Incoming referrals',
     stOpen: 'Open positions', stRefs: 'Incoming referrals', stNew: 'New',
