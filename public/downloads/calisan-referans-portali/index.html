@@ -403,6 +403,7 @@ for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('cl
   const ok = $('cOk')?.checked;
   if (dept) { const j = db.jobs.find(x => loc(x.dept) === dept); lang = next; dept = j ? loc(j.dept) : null; } else lang = next;
   store.set(LKEY, lang); applyLang(); show();
+  try { history.replaceState(null, '', (lang === 'en' ? '/en/downloads/employee-referral-portal/' : '/downloads/calisan-referans-portali/') + location.hash); } catch (e) {}
   for (const id of FIELDS) if ($(id) && id in keep) $(id).value = keep[id];
   if ($('cOk') && ok) $('cOk').checked = true;
 });
