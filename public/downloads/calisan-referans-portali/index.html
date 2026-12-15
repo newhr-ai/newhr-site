@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-page-lang="en">
+<html lang="tr" data-page-lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Employee referral portal</title>
+<title>Çalışan referans portalı</title>
 <meta name="claude:search" content="Interactive demo of an employee referral portal in Turkish and English, with three switchable views for HR, employees and candidates. HR adds job links, closes vacancies and tracks referrals by status; employees filter open positions by department and copy a job link with a ready message; candidates apply on one consent page. Black and white layout with a teal accent, all data fictional and kept in the visitor's own browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -96,6 +96,7 @@ a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 #v-ik .two{align-items:start}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:9em;margin-inline-start:-9.5em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
+.back{color:#fff;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;display:block;margin-bottom:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -112,6 +113,7 @@ a{color:var(--ink);font-weight:600;text-underline-offset:3px}
     <button role="tab" id="tab-aday" data-v="aday"><span class="dot"></span><span data-t="tabCand"></span></button>
   </nav>
   <div class="sidefoot">
+    <a class="back" id="back" href="/downloads/#referral-portal"></a>
     <span class="banner" data-t="banner"></span>
     <button class="hbtn" type="button" id="reset" data-t="reset"></button>
   </div>
@@ -367,7 +369,8 @@ function renderAday(jid) {
 
 function applyLang() {
   document.documentElement.lang = lang;
-  $('home').href = lang === 'en' ? '/en/downloads/' : '/downloads/';
+  $('home').href = $('back').href = lang === 'en' ? '/en/downloads/#referral-portal' : '/downloads/#referral-portal';
+  $('back').textContent = lang === 'en' ? '← Back to resources' : '← Kaynaklara dön';
   document.title = t('title');
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
   $('tabs').setAttribute('aria-label', lang === 'tr' ? 'Rol' : 'Role');

@@ -6,9 +6,11 @@ interface Props {
   lang?: Lang;
   // Number of downloadable datasets passed in through the default slot (10 Dec 2026).
   dataCount?: number;
+  // Prototypes passed in through the "prototip" slot (15 Dec 2026).
+  protoCount?: number;
 }
 
-const { lang = "tr", dataCount = 0 } = Astro.props;
+const { lang = "tr", dataCount = 0, protoCount = 0 } = Astro.props;
 const t = strings[lang].research;
 
 // Group order on the page. Keys match `category` on each item and the keys of
@@ -32,8 +34,13 @@ const groups = order
   <div class="research-inner">
     <div class="rs-filter" role="group" aria-label={t.filterLabel}>
       <button type="button" class="rs-chip" data-filter="all" aria-pressed="true">
-        {t.all}<span class="rs-count">{researchItems.length + dataCount}</span>
+        {t.all}<span class="rs-count">{researchItems.length + dataCount + protoCount}</span>
       </button>
+      {protoCount > 0 && (
+        <button type="button" class="rs-chip" data-filter="prototip" aria-pressed="false">
+          {t.categories.prototip}<span class="rs-count">{protoCount}</span>
+        </button>
+      )}
       {dataCount > 0 && (
         <button type="button" class="rs-chip" data-filter="veri" aria-pressed="false">
           {t.categories.veri}<span class="rs-count">{dataCount}</span>
@@ -47,6 +54,14 @@ const groups = order
         ))
       }
     </div>
+
+    {/* Prototypes and their guides come first (15 Dec 2026). */}
+    {protoCount > 0 && (
+      <div class="rs-group" data-cat="prototip" id="prototipler">
+        <h2 class="eyebrow rs-group-label">{t.categories.prototip}</h2>
+        <slot name="prototip" />
+      </div>
+    )}
 
     {/* Tolga's own datasets come first, in "all" and under their own chip. */}
     {dataCount > 0 && (

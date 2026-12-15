@@ -211,8 +211,8 @@ export const strings = {
     },
     downloads: {
       eyebrow: "KAYNAKLAR",
-      title: "LinkedIn postlarımda kullandığım kaynaklar burada.",
-      sub: "İK ve yapay zekâ üzerine yazarken dayandığım raporlar, araştırmalar, davalar ve mevzuat, her biri yayımlandığı sayfaya bağlı. Kendi topladığım verileri de buradan indirebilirsiniz.",
+      title: "İK ve yapay zekâ kaynakları",
+      sub: "LinkedIn’deki yazılarımda yararlandığım araştırmaları, hazırladığım veri setlerini ve deneyebileceğiniz İK prototiplerini burada bulabilirsiniz.",
       // Featured: links out to the assessment (no email gate).
       assessmentEyebrow: "DEĞERLENDİRME",
       assessmentTitle: "İK Yapay Zekâ Hazırlık Değerlendirmesi",
@@ -225,14 +225,14 @@ export const strings = {
       // public/downloads/referans-demo/ plus two PDFs. Shown first in the
       // "veri" group.
       demo: {
-        meta: "Prototip · Türkçe ve İngilizce · ücretsiz",
-        title: "Çalışan referans portalı: kod yazmadan hazırlanmış bir prototip",
-        desc: "İK, çalışan ve aday ekranlarını tarayıcınızda deneyin. Kendi prototipinizi hazırlamak için rehberi, BT ekibiyle görüşmek için proje dokümanını indirebilirsiniz.",
-        href: "/downloads/referans-demo/",
-        cta: "Demoyu aç →",
+        meta: "Prototip | Aralık 2026 | Ücretsiz",
+        title: "Çalışan Referans Portalı",
+        desc: "Bir çalışan açık bir pozisyon için tanıdığı birini önerdiğinde süreç nasıl ilerliyor? Çalışan, aday ve İK ekranları arasında geçiş yaparak süreci baştan sona deneyebilirsiniz. Prototipi kod yazmadan, yapay zekâ desteğiyle hazırladım.",
+        href: "/downloads/calisan-referans-portali/",
+        cta: "Prototipi dene →",
         files: [
-          { label: "Rehber (PDF)", file: "/downloads/newhrai-referans-prototip-rehberi-tr.pdf" },
-          { label: "BT proje dokümanı (PDF)", file: "/downloads/newhrai-referans-bt-dokumani-tr.pdf" },
+          { label: "Prototip hazırlama rehberi (PDF)", file: "/downloads/newhrai-referans-prototip-rehberi-tr.pdf" },
+          { label: "Örnek BT proje dokümanı (PDF)", file: "/downloads/newhrai-referans-bt-dokumani-tr.pdf" },
         ],
       },
       // Slim dataset strip at the bottom of the page; the form opens on click.
@@ -289,6 +289,7 @@ export const strings = {
       // Filter groups. Keys match `category` on each item; the HR question the
       // source answers. Group order lives in Research.astro.
       categories: {
+        prototip: "Prototipler ve Rehberler",
         veri: "Kendi verilerim",
         risk: "İşe alım ve çalışan kararlarında risk",
         mevzuat: "Mevzuat ve yönetişim",
@@ -471,8 +472,8 @@ export const strings = {
     },
     downloads: {
       eyebrow: "RESOURCES",
-      title: "The sources behind my LinkedIn posts.",
-      sub: "The reports, research, court cases and regulation I rely on when writing about HR and AI, each linked to where it was published. You can also download the data I collect myself.",
+      title: "HR and AI resources",
+      sub: "Explore the research I cite in my LinkedIn posts, download my datasets and try out the HR prototypes I’ve built.",
       // Featured: links out to the assessment (no email gate).
       assessmentEyebrow: "ASSESSMENT",
       assessmentTitle: "HR AI Readiness Assessment",
@@ -483,14 +484,14 @@ export const strings = {
       resourcesHeading: "Downloadable resources",
       // Employee referral prototype (15 Dec 2026), see the TR entry.
       demo: {
-        meta: "Prototype · English and Turkish · free",
-        title: "Employee referral portal: a prototype built without code",
-        desc: "Try the HR, employee and candidate screens in your browser. Download the guide to build your own prototype and the project document to discuss with IT.",
-        href: "/en/downloads/referral-demo/",
-        cta: "Open the demo →",
+        meta: "Prototype | December 2026 | Free",
+        title: "Employee Referral Portal",
+        desc: "What happens when an employee refers someone for a job? Switch between the employee, candidate and HR views to follow a referral from start to finish. I built this prototype with AI, without writing code.",
+        href: "/en/downloads/employee-referral-portal/",
+        cta: "Try the prototype →",
         files: [
-          { label: "Guide (PDF)", file: "/downloads/newhrai-referral-prototype-guide-en.pdf" },
-          { label: "IT project document (PDF)", file: "/downloads/newhrai-referral-it-document-en.pdf" },
+          { label: "Guide to building an HR prototype (PDF)", file: "/downloads/newhrai-referral-prototype-guide-en.pdf" },
+          { label: "Sample IT project brief (PDF)", file: "/downloads/newhrai-referral-it-document-en.pdf" },
         ],
       },
       // Slim dataset strip at the bottom of the page; the form opens on click.
@@ -547,6 +548,7 @@ export const strings = {
       // Filter groups. Keys match `category` on each item; the HR question the
       // source answers. Group order lives in Research.astro.
       categories: {
+        prototip: "Prototypes and Guides",
         veri: "My own data",
         risk: "Risk in hiring and employee decisions",
         mevzuat: "Regulation and governance",

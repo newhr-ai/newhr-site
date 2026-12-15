@@ -32,14 +32,16 @@ const webhook =
        without an email form (Tolga, 10 Dec 2026; the old email gate and its script
        are no longer used). The assessment block was
        removed from this page on 5 Oct 2026 (its strings stay in downloads.*). -->
-  <Research lang={lang} dataCount={t.resources.length + 1}>
-      <div class="dl-card dl-demo">
+  <Research lang={lang} dataCount={t.resources.length} protoCount={1}>
+      <div class="dl-card dl-demo" slot="prototip" id="referral-portal">
         <div class="dl-demo-body">
           <p class="dl-demo-meta">{t.demo.meta}</p>
           <h3 class="dl-demo-title">{t.demo.title}</h3>
           <p class="dl-demo-desc">{t.demo.desc}</p>
           <div class="dl-demo-actions">
-            <a class="dl-submit dl-demo-cta" href={t.demo.href} target="_blank" rel="noopener">{t.demo.cta}</a>
+            <a class="dl-submit dl-demo-cta" href={t.demo.href} >{t.demo.cta}</a>
+          </div>
+          <div class="dl-demo-files">
             {t.demo.files.map((f) => (
               <a class="dl-open" href={f.file} target="_blank" rel="noopener">{f.label}</a>
             ))}
@@ -462,6 +464,18 @@ const webhook =
     margin-top: 1.4rem;
   }
 
+  .dl-demo {
+    scroll-margin-top: 6rem;
+  }
+
+  .dl-demo-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+
+    margin-top: 1rem;
+  }
+
   .dl-demo-cta {
     width: auto;
     padding-inline: 1.4rem;
@@ -472,6 +486,11 @@ const webhook =
   @media (max-width: 700px) {
     .dl-demo-body {
       padding: 1.5rem 1.25rem 1.75rem;
+    }
+
+    .dl-demo-files {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 
