@@ -120,7 +120,7 @@ export const strings = {
       eyebrow: "Hizmetler",
       heading: "Üç çalışma biçimi.",
       intro:
-        "İhtiyaca göre birini ya da birkaçını birlikte seçeriz. Kapsam, süre ve fiyat kısa bir görüşmede belirlenir.",
+        "Kapsamı ve fiyatı kısa bir görüşmede birlikte belirleriz.",
       items: [
         {
           num: "01",
@@ -382,7 +382,7 @@ export const strings = {
       eyebrow: "Services",
       heading: "Three ways to work together.",
       intro:
-        "We choose one or more together, depending on what your team needs. Scope, duration and pricing are agreed on a short call.",
+        "We agree scope and price together in a short call.",
       items: [
         {
           num: "01",
