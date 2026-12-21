@@ -161,7 +161,7 @@ export const strings = {
     },
     about: {
       eyebrow: "Hakkımızda",
-      heading: "Yapay zekâya İK merceğinden bakıyorum.",
+      heading: "Araçları önce İK işinde deniyorum. İşe yarayanı ekibinize getiriyorum.",
       body: [
         "İK’nın günlük temposunda yeni yapay zekâ araçlarını takip etmek, denemek ve hangisinin işinize yarayacağını anlamak için zaman bulmak kolay değil. Ben odağımı buna ayırıyorum. Araçları İK senaryolarında deniyor, öğrendiklerimi süzerek paylaşıyor ve işe yarayanları ekibinizin ihtiyaçlarına birlikte uyarlıyoruz.",
         "15 yılı aşkın İK kariyerimde TEB’de yetenek yönetimi, eğitim, İK projeleri ve İK iş ortaklığı alanlarında çalıştım. Bank of China Turkey ve ColendiBank’ta İK fonksiyonlarını sıfırdan kurdum ve yönettim. Bugün bu deneyimle İK ekiplerinin yapay zekâyı kendi işlerinde kullanmasına destek oluyorum.",
@@ -423,7 +423,7 @@ export const strings = {
     },
     about: {
       eyebrow: "About",
-      heading: "I look at AI through an HR lens.",
+      heading: "I test the tools on HR work first. Then I bring what works to your team.",
       body: [
         "In the daily pace of HR, it is hard to find the time to follow new AI tools, try them and work out which ones will actually help. I make that my focus. I test the tools on HR scenarios, distil what I learn, and together we adapt what works to your team's needs.",
         "In more than 15 years in HR, I worked at TEB, the BNP Paribas joint venture bank in Türkiye, in talent management, training, HR projects and HR business partnering. At Bank of China Turkey and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
