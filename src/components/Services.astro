@@ -15,8 +15,8 @@ const t = strings[lang].services;
       <p class="intro">{t.intro}</p>
     </div>
 
-    <!-- Three headings. Each opens its panel downwards on hover or keyboard focus;
-         on touch screens a tap on the heading toggles it. -->
+    <!-- Three headings. A click opens that service's panel below all three headings,
+         full width, pushing the page down; on small screens it opens in place (accordion). -->
     <div class="svc" data-svc>
       {t.items.map((s) => (
         <article class="item" id={s.num === "02" ? "egitim" : `hizmet-${s.num}`}>
@@ -25,7 +25,7 @@ const t = strings[lang].services;
             <span class="title">{s.title}</span>
             <span class="caret" aria-hidden="true">▾</span>
           </button>
-          <div class="panel" id={`svc-panel-${s.num}`}>
+          <div class="panel" id={`svc-panel-${s.num}`} style={`--cols:${Math.min(s.points.length, 4)}`}>
             <div class="panel-in">
               <p class="lead">{s.lead}</p>
               <dl>
@@ -63,18 +63,23 @@ const t = strings[lang].services;
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") items.forEach(function (o) { set(o, false); }); });
     // A menu link to one service opens that service's panel; a click elsewhere closes panels.
-    function openById(id) {
+    // On wide screens the items have no box of their own, so scroll to the heading.
+    function openById(id, scroll) {
       var el = id ? document.getElementById(id) : null;
       if (!el || items.indexOf(el) === -1) return false;
       items.forEach(function (o) { set(o, o === el); });
+      if (scroll) el.querySelector(".item-head").scrollIntoView({ block: "start" });
       return true;
     }
     document.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest('a[href*="#"]') : null;
-      if (a && openById((a.hash || "").slice(1))) return;
-      if (!root.contains(e.target)) items.forEach(function (o) { set(o, false); });
+      if (!a || a.pathname !== location.pathname) return;
+      if (openById((a.hash || "").slice(1), true)) {
+        e.preventDefault();
+        history.replaceState(null, "", a.hash);
+      }
     });
-    openById((location.hash || "").slice(1));
+    openById((location.hash || "").slice(1), true);
   })();
 </script>
 
@@ -94,11 +99,12 @@ const t = strings[lang].services;
   .svc {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.6rem;
+    column-gap: 1.6rem;
     border-top: 0.5px solid var(--line-strong);
   }
 
-  .item { position: relative; scroll-margin-top: 1rem; }
+  .item { scroll-margin-top: 1rem; }
+  .item-head { scroll-margin-top: 5rem; }
 
   .item-head {
     display: grid;
@@ -116,53 +122,45 @@ const t = strings[lang].services;
   }
 
   .num { font-size: 0.85rem; font-weight: 700; color: var(--accent-text); font-variant-numeric: tabular-nums; }
-  .title { font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  .title { font-size: clamp(1.2rem, 1.7vw, 1.55rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; transition: color 0.2s ease; }
   .caret { font-size: 0.9rem; transition: transform 0.3s ease; }
 
-  /* The panel drops down over what follows, like a menu, so the page does not jump. */
-  .panel {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    z-index: 20;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-  }
+  /* The open panel sits in the page flow under the three headings, full width. */
+  .panel { display: none; }
+  .item.is-open .panel { display: block; animation: svc-in 0.3s ease; }
+  .item.is-open .caret { transform: rotate(180deg); }
+  .item.is-open .title { color: var(--accent-text); }
 
-  .panel-in { padding: 1.2rem 1.3rem 1.4rem; }
-  .lead { font-size: 1rem; line-height: 1.5; color: #fff; }
-  dl { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
-  dt { font-size: 0.95rem; font-weight: 700; color: var(--accent-text); }
-  dd { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.5; color: #fff; }
-
-  .item.is-open .panel,
-  .item:focus-within .panel {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+  .panel-in { padding: 1.6rem 0 0.4rem; border-top: 0.5px solid var(--line-strong); }
+  .lead { font-size: 1.1rem; line-height: 1.5; color: #fff; max-width: 720px; }
+  dl {
+    margin-top: 1.4rem;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 1rem;
   }
-  .item.is-open .caret,
-  .item:focus-within .caret { transform: rotate(180deg); }
+  dl > div { border: 1px solid var(--line-strong); padding: 1.1rem 1.1rem 1.2rem; }
+  /* A fifth point (e.g. "Other programs") runs as one row under the four cards. */
+  dl > div:nth-child(5):last-child { grid-column: 1 / -1; }
+  dt { font-size: 1rem; font-weight: 700; line-height: 1.3; color: var(--accent-text); }
+  dd { margin: 0.45rem 0 0; font-size: 0.95rem; line-height: 1.5; color: #fff; }
+
+  @keyframes svc-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
   @media (hover: hover) {
-    .item:hover .panel {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
-      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
-    }
-    .item:hover .caret { transform: rotate(180deg); }
-    .item:hover .title { color: var(--accent-text); }
+    .item-head:hover .title { color: var(--accent-text); }
+  }
+
+  @media (min-width: 901px) {
+    /* Headings share row 1; whichever panel is open spans row 2. */
+    .item { display: contents; }
+    .item-head { grid-row: 1; }
+    .panel { grid-column: 1 / -1; grid-row: 2; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .panel, .caret { transition: none; }
+    .panel, .caret, .title { transition: none; }
+    .item.is-open .panel { animation: none; }
   }
 
   @media (max-width: 900px) {
@@ -171,8 +169,9 @@ const t = strings[lang].services;
     .svc { grid-template-columns: 1fr; gap: 0; border-top: 0; }
     .item { border-top: 0.5px solid var(--line-strong); }
     /* On small screens the panel opens in place, as an accordion. */
-    .panel { position: static; border: 0; display: none; opacity: 1; visibility: visible; transform: none; }
-    .item.is-open .panel { display: block; }
-    .panel-in { padding: 0 0 1.3rem; }
+    .panel-in { padding: 0 0 1.3rem; border-top: 0; }
+    .lead { font-size: 1rem; }
+    dl { grid-template-columns: 1fr; gap: 0.85rem; margin-top: 1rem; }
+    dl > div { border: 0; padding: 0; }
   }
 </style>
