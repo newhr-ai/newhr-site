@@ -16,7 +16,8 @@ const lineWidth = lang === "en" ? 200 : 460;
 <footer class="footer">
   <div class="wrap">
     <div class="line">
-      <a href={home} aria-label="newhr.ai"><img src={line} alt={t.sloganAlt} style={`width:min(100%, ${lineWidth}px)`} loading="lazy" /></a>
+      <a class="logo" href={home} aria-label="newhr.ai" style={`width:min(100%, ${lineWidth}px)`}><img src={line} alt={t.sloganAlt} loading="lazy" /></a>
+      <a class="mail" href={`mailto:${contactEmail}`}>{contactEmail}<span aria-hidden="true">↗</span></a>
     </div>
 
     <div class="grid">
@@ -26,14 +27,6 @@ const lineWidth = lang === "en" ? 200 : 460;
         <a href={resourcesHref}>{t.resources}</a>
       </nav>
       <div class="contact">
-        <a class="card" href={`mailto:${contactEmail}`}>
-          <img src="/images/tolga-avatar.jpg" alt="" width="40" height="40" loading="lazy" />
-          <span class="card-txt">
-            <span class="card-name">Tolga Temtek</span>
-            <span class="card-mail">{contactEmail}</span>
-          </span>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </a>
         <a class="li" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
@@ -58,7 +51,12 @@ const lineWidth = lang === "en" ? 200 : 460;
     border-bottom: 0.5px solid rgba(255, 255, 255, 0.2);
   }
 
-  .line img { display: block; height: auto; }
+  .line { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .line .logo { display: block; flex: 0 1 auto; }
+  .line img { display: block; width: 100%; height: auto; }
+  .footer a.mail { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: 1.05rem; font-weight: 600; transition: color 0.2s ease; }
+  .mail span { font-size: 0.85em; transition: transform 0.2s ease; }
+  .footer a.mail:hover span { transform: translate(2px, -2px); }
 
   .grid {
     display: grid;
@@ -76,31 +74,8 @@ const lineWidth = lang === "en" ? 200 : 460;
     flex-wrap: wrap;
   }
 
-  .contact { display: flex; align-items: center; gap: 1.4rem; }
+  .contact { display: flex; align-items: center; }
 
-  /* Personal contact card: small portrait, name and address; a quiet border lights up on hover. */
-  .footer a.card {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.45rem 1rem 0.45rem 0.45rem;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    transition: border-color 0.25s ease, background-color 0.25s ease;
-  }
-  .card img {
-    width: 40px; height: 40px; border-radius: 50%; display: block;
-    filter: grayscale(1); transition: filter 0.3s ease;
-  }
-  .card-txt { display: flex; flex-direction: column; line-height: 1.25; }
-  .card-name { font-size: 0.82rem; font-weight: 700; color: #fff; }
-  .card-mail { font-size: 0.88rem; color: #fff; transition: color 0.25s ease; }
-  .card-arrow { font-size: 0.85rem; color: #fff; transition: transform 0.25s ease, color 0.25s ease; }
-  .footer a.card:hover { border-color: #5DE3D3; background-color: rgba(93, 227, 211, 0.06); color: #fff; }
-  .footer a.card:hover .card-mail,
-  .footer a.card:hover .card-arrow { color: #5DE3D3; }
-  .footer a.card:hover .card-arrow { transform: translate(2px, -2px); }
-  @media (prefers-reduced-motion: reduce) { .card-arrow, .card img { transition: none; } }
 
   .footer a { color: #fff; text-decoration: none; font-size: 0.92rem; }
   .footer a:hover { color: #5DE3D3; }
@@ -119,6 +94,6 @@ const lineWidth = lang === "en" ? 200 : 460;
   @media (max-width: 700px) {
     .grid { grid-template-columns: 1fr; gap: 1.2rem; }
     .links { justify-content: flex-start; }
-    .contact { flex-wrap: wrap; gap: 1rem; }
+
   }
 </style>
