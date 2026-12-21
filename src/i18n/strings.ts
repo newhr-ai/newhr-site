@@ -135,12 +135,13 @@ export const strings = {
         {
           num: "02",
           title: "Ekip programları ve eğitimler",
-          lead: "İK ekibi yapay zekâyı kendi işlerinde kullanmaya başlar.",
+          lead: "Uygulamalı, kuruma göre uyarlanan eğitimler. Yüz yüze ya da çevrim içi.",
           points: [
-            { t: "Farkındalıktan Uygulamaya", d: "İK ekibinin tamamı için. Katılımcılar kendi İK işlerinde istem yazmayı, çıktıları kontrol etmeyi ve yapay zekâ asistanları hazırlamayı uygular." },
-            { t: "İK'nın AI Dönüşümündeki Rolü", d: "Yönetim ekibi için. Kullanım alanları, pilot seçimi ve risk çerçevesi belirlenir." },
-            { t: "İK yetkinlik programları", d: "Paydaş Yönetimi ve Etki, Veriyle Konuşan İK, HR Metrics ve People Analytics." },
-            { t: "İhtiyaca göre tasarım", d: "Tek bir İK fonksiyonu için, kurumun kendi araçları ve süreçleriyle tasarlanır." },
+            { t: "İK için Yapay Zekâ Atölyesi", d: "İK ekibi için. Kurumun onaylı aracıyla kendi işlerinde istem yazma, çıktı kontrolü ve yapay zekâ asistanı hazırlama." },
+            { t: "İK'nın Yapay Zekâ Dönüşümündeki Rolü", d: "İK yönetim ekibi için. Kullanım alanları, ilk pilot ve 90 günlük adımlar." },
+            { t: "Paydaş Yönetimi ve Etki", d: "İK iş ortakları ve proje yürüten İK ekipleri için. Kendi işiniz için paydaş haritası ve zor görüşmenin provası." },
+            { t: "AB Yapay Zekâ Yasası: İK İçin Ne Anlama Geliyor?", d: "İşe alımda ve çalışan kararlarında yapay zekâ kullanan kurumlar için. Yükümlülükler ve ilk kullanım envanteri. Hukuki danışmanlık değildir." },
+            { t: "Diğer programlar", d: "Veriyle Konuşan İK, HR Metrics ve People Analytics. Tek bir İK fonksiyonu için ihtiyaca göre tasarım." },
           ],
         },
         {
@@ -396,12 +397,13 @@ export const strings = {
         {
           num: "02",
           title: "Team programs and training",
-          lead: "The HR team starts using AI in its own work.",
+          lead: "Hands-on training, adapted to your organisation. In person or online.",
           points: [
-            { t: "From Awareness to Practice", d: "For the whole HR team. Participants practise writing prompts, checking outputs and setting up AI assistants on their own HR work." },
-            { t: "HR's Role in AI Transformation", d: "For the leadership team. Use cases, pilot selection and a risk framework are defined." },
-            { t: "HR capability programs", d: "Stakeholder Management and Influence, HR That Speaks with Data, HR Metrics and People Analytics." },
-            { t: "Designed around your needs", d: "Built for a single HR function, with the organisation's own tools and processes." },
+            { t: "AI Workshop for HR", d: "For the HR team. Prompts, output checks and an AI assistant, on their own work with the organisation's approved tool." },
+            { t: "HR's Role in AI Transformation", d: "For the HR leadership team. Use cases, a first pilot and a 90-day plan." },
+            { t: "Stakeholder Management and Influence", d: "For HR business partners and HR teams running projects. A stakeholder map for your own work and a rehearsed difficult conversation." },
+            { t: "The EU AI Act: What It Means for HR", d: "For organisations using AI in hiring and employee decisions. Obligations and a first inventory of AI use. Not legal advice." },
+            { t: "Other programs", d: "HR That Speaks with Data, HR Metrics and People Analytics. Programs designed for a single HR function." },
           ],
         },
         {
