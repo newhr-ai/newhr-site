@@ -17,7 +17,10 @@ const lineWidth = lang === "en" ? 200 : 460;
   <div class="wrap">
     <div class="line">
       <a class="logo" href={home} aria-label="newhr.ai" style={`width:min(100%, ${lineWidth}px)`}><img src={line} alt={t.sloganAlt} loading="lazy" /></a>
-      <a class="mail" href={`mailto:${contactEmail}`}>{contactEmail}<span aria-hidden="true">↗</span></a>
+      <div class="reach">
+        <a href={`mailto:${contactEmail}`}><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 6 8.5 7 8.5-7"/></svg><span>{contactEmail}</span></a>
+        <a href={linkedin} target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+      </div>
     </div>
 
     <div class="grid">
@@ -26,9 +29,6 @@ const lineWidth = lang === "en" ? 200 : 460;
         <a href={`${home}#hakkinda`}>{t.about}</a>
         <a href={resourcesHref}>{t.resources}</a>
       </nav>
-      <div class="contact">
-        <a class="li" href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </div>
     </div>
 
     <div class="bottom">
@@ -54,13 +54,13 @@ const lineWidth = lang === "en" ? 200 : 460;
   .line { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
   .line .logo { display: block; flex: 0 1 auto; }
   .line img { display: block; width: 100%; height: auto; }
-  .footer a.mail { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: 1.05rem; font-weight: 600; transition: color 0.2s ease; }
-  .mail span { font-size: 0.85em; transition: transform 0.2s ease; }
-  .footer a.mail:hover span { transform: translate(2px, -2px); }
+  .reach { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
+  .reach a { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .reach svg { flex: none; }
 
   .grid {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     gap: 2rem;
     align-items: center;
     padding-bottom: 2rem;
@@ -74,7 +74,6 @@ const lineWidth = lang === "en" ? 200 : 460;
     flex-wrap: wrap;
   }
 
-  .contact { display: flex; align-items: center; }
 
 
   .footer a { color: #fff; text-decoration: none; font-size: 0.92rem; }
@@ -93,6 +92,7 @@ const lineWidth = lang === "en" ? 200 : 460;
 
   @media (max-width: 700px) {
     .grid { grid-template-columns: 1fr; gap: 1.2rem; }
+    .reach { align-items: flex-start; }
     .links { justify-content: flex-start; }
 
   }
