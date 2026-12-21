@@ -207,8 +207,6 @@ export const strings = {
       resources: "Kaynaklar",
       privacy: "Gizlilik",
       copyright: "© 2026 New HR AI",
-      ctaQ: "Ekibiniz için bir eğitim ya da proje mi düşünüyorsunuz?",
-      ctaA: "Bana doğrudan yazın.",
     },
     consent: {
       text: "Sitenin nasıl kullanıldığını anlamak için çerez kullanıyoruz.",
@@ -471,8 +469,6 @@ export const strings = {
       resources: "Resources",
       privacy: "Privacy",
       copyright: "© 2026 New HR AI",
-      ctaQ: "Thinking about training or a project for your team?",
-      ctaA: "Write to me directly.",
     },
     consent: {
       text: "We use cookies to understand how this site is used.",
