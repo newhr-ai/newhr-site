@@ -8,9 +8,13 @@
 
 export type Lang = "tr" | "en";
 
+// Personal contact address shown in the footer and used by mailto links (21 Dec 2026).
+// The privacy pages keep hello@newhr.ai as the data contact.
+export const contactEmail = "tolga@newhr.ai";
+
 export const mailto = (lang: Lang, subject?: string) => {
   const s = subject ?? (lang === "tr" ? "HR AI: ekibimiz için" : "HR AI: for our team");
-  return `mailto:hello@newhr.ai?subject=${encodeURIComponent(s)}`;
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(s)}`;
 };
 
 // Discovery call CTA (hero + nav). Decision 5 Oct 2026: no scheduler, mailto with a
@@ -26,7 +30,7 @@ export const discoveryMailto = (lang: Lang) => {
     lang === "tr"
       ? "Merhaba Tolga Bey,\n\nŞirket: \nİK ekibi büyüklüğü: \nŞu an bizi en çok zorlayan konu: \n\nUygun olduğum günler: "
       : "Hi Tolga,\n\nCompany: \nHR team size: \nWhat is hardest for us right now: \n\nDays that work for me: ";
-  return `mailto:hello@newhr.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
 export const assessmentPath = (lang: Lang) =>
@@ -161,7 +165,7 @@ export const strings = {
     },
     about: {
       eyebrow: "Hakkımızda",
-      heading: "Araçları önce İK işinde deniyorum. İşe yarayanı ekibinize getiriyorum.",
+      heading: "Yeni araçları önce bir İK işinde deniyorum: mülakat hazırlığı, yönetici raporu, politika metni.",
       body: [
         "İK’nın günlük temposunda yeni yapay zekâ araçlarını takip etmek, denemek ve hangisinin işinize yarayacağını anlamak için zaman bulmak kolay değil. Ben odağımı buna ayırıyorum. Araçları İK senaryolarında deniyor, öğrendiklerimi süzerek paylaşıyor ve işe yarayanları ekibinizin ihtiyaçlarına birlikte uyarlıyoruz.",
         "15 yılı aşkın İK kariyerimde TEB’de yetenek yönetimi, eğitim, İK projeleri ve İK iş ortaklığı alanlarında çalıştım. Bank of China Turkey ve ColendiBank’ta İK fonksiyonlarını sıfırdan kurdum ve yönettim. Bugün bu deneyimle İK ekiplerinin yapay zekâyı kendi işlerinde kullanmasına destek oluyorum.",
@@ -203,6 +207,8 @@ export const strings = {
       resources: "Kaynaklar",
       privacy: "Gizlilik",
       copyright: "© 2026 New HR AI",
+      ctaQ: "Ekibiniz için bir eğitim ya da proje mi düşünüyorsunuz?",
+      ctaA: "Bana doğrudan yazın.",
     },
     consent: {
       text: "Sitenin nasıl kullanıldığını anlamak için çerez kullanıyoruz.",
@@ -423,7 +429,7 @@ export const strings = {
     },
     about: {
       eyebrow: "About",
-      heading: "I test the tools on HR work first. Then I bring what works to your team.",
+      heading: "I try new tools on real HR work first: interview prep, a management report, a policy draft.",
       body: [
         "In the daily pace of HR, it is hard to find the time to follow new AI tools, try them and work out which ones will actually help. I make that my focus. I test the tools on HR scenarios, distil what I learn, and together we adapt what works to your team's needs.",
         "In more than 15 years in HR, I worked at TEB, the BNP Paribas joint venture bank in Türkiye, in talent management, training, HR projects and HR business partnering. At Bank of China Turkey and ColendiBank I built the HR function from scratch and led it. Today I use that experience to help HR teams use AI in their own work.",
@@ -465,6 +471,8 @@ export const strings = {
       resources: "Resources",
       privacy: "Privacy",
       copyright: "© 2026 New HR AI",
+      ctaQ: "Thinking about training or a project for your team?",
+      ctaA: "Write to me directly.",
     },
     consent: {
       text: "We use cookies to understand how this site is used.",
