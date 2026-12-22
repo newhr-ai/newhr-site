@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask my AI assistant about working with me</title>
+    <meta name="description" content="I built it with Claude and ChatGPT, without a technical background. Ask about workshops or find a time to talk." />
+    <link rel="canonical" href="https://newhr.ai/whatsapp" />
+    <meta name="robots" content="noindex" />
+
+    <!-- Open Graph / LinkedIn preview. Same HTML for bots and people: no server redirect. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="New HR AI" />
+    <meta property="og:url" content="https://newhr.ai/whatsapp" />
+    <meta property="og:title" content="Ask my AI assistant about working with me" />
+    <meta property="og:description" content="I built it with Claude and ChatGPT, without a technical background. Ask about workshops or find a time to talk." />
+    <meta property="og:image" content="https://newhr.ai/og/newhr-ai-whatsapp.jpg" />
+    <meta property="og:image:secure_url" content="https://newhr.ai/og/newhr-ai-whatsapp.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta property="og:image:alt" content="Ask my AI assistant. Available on WhatsApp." />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ask my AI assistant about working with me" />
+    <meta name="twitter:description" content="I built it with Claude and ChatGPT, without a technical background. Ask about workshops or find a time to talk." />
+    <meta name="twitter:image" content="https://newhr.ai/og/newhr-ai-whatsapp.jpg" />
+
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      body {
+        background: #0A0A0A;
+        color: #FFFFFF;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 32px 24px;
+      }
+      main { width: 100%; max-width: 560px; }
+      .logo { display: block; height: 28px; width: auto; margin-bottom: 56px; }
+      h1 {
+        font-size: clamp(2.25rem, 7vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin: 0 0 20px;
+      }
+      h1 .dot { color: #5DE3D3; }
+      p { font-size: 1.0625rem; line-height: 1.55; margin: 0 0 36px; color: #FFFFFF; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #5DE3D3;
+        color: #0A0A0A;
+        font-weight: 600;
+        font-size: 1.0625rem;
+        text-decoration: none;
+        padding: 16px 28px;
+        border-radius: 999px;
+        min-height: 56px;
+      }
+      .btn:hover { background: #FFFFFF; }
+      .btn:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; }
+      .btn img { width: 24px; height: 24px; filter: brightness(0); }
+      .back { display: inline-block; margin-top: 40px; color: #FFFFFF; font-size: 0.9375rem; }
+      @media (max-width: 480px) { .btn { width: 100%; justify-content: center; } .logo { margin-bottom: 40px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/en/" aria-label="New HR AI"><img class="logo" src="/logos/newhrai-logo_for-dark-bg.svg" alt="New HR AI" /></a>
+      <h1>Ask my AI assistant<span class="dot">.</span></h1>
+      <p>I built it with Claude and ChatGPT, without a technical background. Ask about workshops or find a time to talk.</p>
+      <a id="wa-open" class="btn" href="https://wa.me/33659834422" rel="noopener">
+        <img src="/icons/whatsapp-glyph-green.svg" alt="" width="24" height="24" />
+        Open WhatsApp
+      </a>
+      <br />
+      <a class="back" href="/en/">newhr.ai</a>
+    </main>
+
+    <script>
+      (function () {
+        var WA = "https://wa.me/33659834422";
+        var consented = false;
+        try { consented = localStorage.getItem("nh_consent") === "accept"; } catch (e) {}
+
+        // Analytics only for visitors who already accepted cookies on newhr.ai (same rule as the rest of the site).
+        function track(name, done) {
+          if (!consented) { if (done) done(); return; }
+          var finished = false;
+          function finish() { if (!finished) { finished = true; if (done) done(); } }
+          try {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            if (!document.getElementById("nh-ga")) {
+              var s = document.createElement("script");
+              s.id = "nh-ga";
+              s.async = true;
+              s.src = "https://www.googletagmanager.com/gtag/js?id=G-YQY8YN6XHT";
+              document.head.appendChild(s);
+              window.gtag("js", new Date());
+              window.gtag("config", "G-YQY8YN6XHT");
+            }
+            window.gtag("event", name, { transport_type: "beacon", event_callback: finish });
+          } catch (e) {}
+          setTimeout(finish, 800);
+        }
+
+        function go() { window.location.replace(WA); }
+
+        document.getElementById("wa-open").addEventListener("click", function () {
+          track("whatsapp_button_click");
+        });
+
+        track("whatsapp_redirect", go);
+      })();
+    </script>
+  </body>
+</html>
