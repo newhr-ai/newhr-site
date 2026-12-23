@@ -89,7 +89,7 @@ ${govde ?? `<main><h1>${kacis(anket.baslik[0])}</h1><p>Rapor ${EN_AZ} yanıttan 
 };
 
 export const config: Config = {
-  path: [YOL, `${YOL}/`],
+  path: ["/pulse/sonuclar", "/pulse/sonuclar/"],
   method: ["GET", "POST"],
   rateLimit: { windowSize: 60, windowLimit: 20, aggregateBy: ["ip", "domain"] },
 };
