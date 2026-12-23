@@ -1,0 +1,119 @@
+---
+// HR AI Pulse anket sayfası. Bütün fonksiyonlar bu şablonu kullanır, içerik src/data/pulse altındadır.
+// Site başlığı, çerez bildirimi ve analiz araçları bilerek yok: anket sayfası ziyaretçiyi izlemez.
+import type { Anket } from "../data/pulse/tipler";
+import { metinler } from "../data/pulse/metinler";
+import { DIGER_SINIRI, YORUM_SINIRI } from "../data/pulse/dogrula";
+
+interface Props {
+  anket: Anket;
+  lang: "tr" | "en";
+  canli: boolean;
+}
+const { anket, lang, canli } = Astro.props;
+const L = lang === "en" ? 1 : 0;
+const yollar = [`/pulse/${anket.kod}/`, `/en/pulse/${anket.kodEn}/`];
+const adres = (y: string) => `https://newhr.ai${y}`;
+const veri = JSON.stringify({ anket, metinler, L, yollar, canli, sinir: [DIGER_SINIRI, YORUM_SINIRI] }).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${anket.baslik[L]} | New HR AI`}</title>
+    <meta name="description" content={anket.giris[L][0]} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={adres(yollar[L])} />
+    <link rel="alternate" hreflang="tr" href={adres(yollar[0])} />
+    <link rel="alternate" hreflang="en" href={adres(yollar[1])} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="New HR AI" />
+    <meta property="og:title" content={anket.baslik[L]} />
+    <meta property="og:description" content={anket.giris[L][0]} />
+    <meta property="og:url" content={adres(yollar[L])} />
+    <meta property="og:image" content={`https://newhr.ai/og/newhr-ai-${lang}.png`} />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  </head>
+  <body>
+    {!canli && (
+      <div class="deneme"><div><span id="pt"></span><button id="re" type="button" hidden></button></div></div>
+    )}
+    <header><a class="wm" href={L ? "/en/" : "/"}>newhr<b>.ai</b></a><button id="lang" type="button"></button></header>
+    <main id="m" aria-live="polite">
+      <h1>{anket.baslik[L]}</h1>
+      {anket.giris[L].map((x) => <p>{x}</p>)}
+      <noscript><p>{metinler[L].jsYok}</p></noscript>
+    </main>
+    <footer><a id="priv" href={L ? "/en/privacy/" : "/privacy/"}>{metinler[L].gizlilik}</a></footer>
+    <input id="web" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <script is:inline type="application/json" id="veri" set:html={veri} />
+    <script src="../scripts/pulse.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  :root{color-scheme:dark;--bg:#0A0A0A;--ink:#fff;--teal:#5DE3D3;--card:#1F1F1F}
+  *{box-sizing:border-box;min-width:0}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+  header,main,footer{width:100%;max-width:640px;margin:0 auto;padding:20px}
+  header{display:flex;justify-content:space-between;align-items:center}
+  .wm{font-weight:800;font-size:24px;letter-spacing:-.02em}
+  .wm b{color:var(--teal);font-weight:800}
+  main{flex:1;padding-bottom:40px}
+  h1{font-size:clamp(34px,8.5vw,50px);line-height:1.06;letter-spacing:-.025em;font-weight:800;margin:5vh 0 20px;text-wrap:balance}
+  h2{font-size:clamp(25px,6.4vw,33px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:20px 0 24px;text-wrap:balance}
+  h3{font-size:19px;line-height:1.3;font-weight:600;margin:0 0 14px}
+  h1:focus,h2:focus{outline:0}
+  h2.q{margin-bottom:10px}
+  .hint{margin-bottom:20px}
+  .lv{margin:0 0 20px;padding-left:20px;font-size:15px;line-height:1.45}
+  .pk{margin:4px 0 0;font-size:14px;min-height:20px;line-height:1.4}
+  .sc{margin:0 0 8px;padding:0;border:0}
+  .sc legend{padding:0;margin-bottom:6px;font-size:16px;font-weight:600;line-height:1.3}
+  .sc div{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .sc button{background:var(--card);border-radius:10px;min-height:44px;font-size:16px;font-weight:600}
+  .sc button[aria-pressed=true]{background:var(--teal);color:#0A0A0A}
+  @media(hover:hover){.sc button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+  }
+  .go:disabled{background:var(--card);color:#fff;cursor:default}
+  p{margin:0 0 16px}
+  button,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 10px}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .go{background:var(--teal);color:#0A0A0A;font-weight:700;border-radius:12px;padding:0 28px;min-height:56px;margin-top:12px;font-size:18px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opts.p{grid-template-columns:repeat(3,1fr)}
+  .opts.p button{text-align:center;padding:9px 6px}
+  .opts button{background:var(--card);border-radius:10px;min-height:52px;padding:9px 12px;text-align:start;font-size:15px;font-weight:500;line-height:1.3}
+  .opts button[aria-pressed=true]{background:var(--teal);color:#0A0A0A}
+  @media(max-width:339px){.opts:not(.p){grid-template-columns:1fr}
+  }
+  @media(hover:hover){.opts button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+  }
+  .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+  .top button{margin-left:-10px;font-weight:500}
+  .box{background:var(--card);border-radius:16px;padding:22px 20px;margin:28px 0}
+  textarea{width:100%;background:#0A0A0A;border:1px solid #fff;border-radius:10px;padding:12px;min-height:110px;resize:vertical;font-size:16px}
+  .oth{margin-top:18px}
+  .oth label{display:block;font-weight:600;margin-bottom:8px}
+  .oth input{width:100%;min-height:52px;font:inherit;color:inherit;background:#0A0A0A;border:1px solid #fff;border-radius:10px;padding:0 14px}
+  label.c{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;font-size:16px;padding:8px 0}
+  input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+  footer{font-size:15px;padding-top:0}
+  a{color:var(--teal)}
+  .deneme{background:#fff;color:#0A0A0A;font-size:14px;line-height:1.4}
+  .deneme div{max-width:640px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between}
+  .deneme button{font-weight:600;text-decoration:underline;padding:0}
+  .wm { color: inherit; text-decoration: none; }
+  #web { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .hata { font-weight: 600; }
+  .olcek { margin-bottom: 8px; }
+  .son { margin: 0; }
+</style>

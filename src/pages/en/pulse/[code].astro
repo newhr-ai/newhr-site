@@ -1,0 +1,15 @@
+---
+import Pulse from "../../../components/Pulse.astro";
+import { anketler, gorunur } from "../../../data/pulse";
+
+const canli = process.env.CONTEXT === "production";
+
+export function getStaticPaths() {
+  return anketler
+    .filter((a) => gorunur(a, process.env.CONTEXT === "production"))
+    .map((anket) => ({ params: { code: anket.kodEn }, props: { anket } }));
+}
+const { anket } = Astro.props;
+---
+
+<Pulse anket={anket} lang="en" canli={canli} />
