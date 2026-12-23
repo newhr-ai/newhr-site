@@ -1,6 +1,6 @@
 import type { Anket } from "./tipler.ts";
 
-// Toplanan yanıtlardan Türkçe raporu üretir.
+// Toplanan yanıtlardan Türkçe çalışma taslağını üretir. Yalnızca rakamları verir, ana mesaj ve öneriler elle yazılır.
 // Açık: beceriyi kritik seçip bugün kendine 1-3 verenler, tüm katılımcılara oranla.
 // 10 kişiden küçük grup gösterilmez, 10 yanıttan önce rapor çıkmaz.
 
@@ -16,14 +16,6 @@ const HEDEF: Record<string, { kal: string[]; alan: Record<string, string>; not: 
     alan: { ucret: "ücret ve yan haklar", analitik: "İK analitiği", sistem: "İK sistemleri", baska: "bordro dışındaki diğer alanlar" },
     not: "Bordro",
   },
-};
-
-const COZUM: Record<string, [baslik: string, adim: string]> = {
-  zaman: ["Yoğun dönemler dışındaki haftalarda korunmuş öğrenme saati ayırın", "Ekibin takvimine iki saatlik bir öğrenme zamanı koyun"],
-  butce: ["Şirket içi eğitmenlerden ve ücretsiz kaynaklardan yararlanın", "Ekipte bu işi iyi yapan bir kişiye bir saatlik anlatım yaptırın"],
-  yonetici: ["Yıllık hedeflere bir gelişim hedefi ekleyin", "Her çalışanla bir gelişim hedefi belirleyin"],
-  egitim: ["Gerçek vakalarla çalışılan bir eğitim seçin", "Ekibin en çok zorlandığı üç vakayı toplayın"],
-  baslangic: ["Beceri özdeğerlendirmesi ve role göre öğrenme yolu hazırlayın", "Yedi beceri için kısa bir özdeğerlendirme yapın"],
 };
 
 export const kacis = (s: string) =>
@@ -63,7 +55,6 @@ export function rapor(anket: Anket, kayitlar: Kayit[]): string | null {
   const alan = h.alan[sirali("hedef").find((o) => h.alan[o.kod])!.kod];
   const engel = sirali("engel").filter((o) => !o.kod.startsWith("~"))[0];
   const engelAd = kacis(kucuk(engel.ad));
-  const [cozum, adim] = COZUM[engel.kod];
 
   const cubuk = (id: string) => {
     const l = sirali(id);
@@ -88,12 +79,7 @@ export function rapor(anket: Anket, kayitlar: Kayit[]): string | null {
 <div class="anh"><span><i><b></b></i>Kritik görüyor, desteğe ihtiyaç duyuyor</span><span><i><u style="border-left:1.5px solid"></u></i>Kritik görüyor, kendi başına yapıyor</span></div>
 <table><thead><tr><th scope="col">Beceri</th><th scope="col">Kritik görenler</th><th scope="col">Beceri açığı</th><th scope="col">Kendi başına yapanlar</th></tr></thead><tbody>${beceriler.map((b) => `<tr><th scope="row">${kacis(b.ad)}<i><b style="width:${((b.acik * 100) / enb).toFixed(1)}%"></b><u style="width:${(((b.n - b.acik) * 100) / enb).toFixed(1)}%"${b.n === b.acik ? " hidden" : ""}></u></i></th><td>${yz(b.n)}</td><td><strong>${yz(b.acik)}</strong></td><td>${yz(b.yapan)}</td></tr>`).join("")}</tbody></table>
 <h2>Kariyerde sıradaki hedef</h2><p>Aynı alanda kalmak isteyenler ${yz(kal)}, başka bir alana geçmek isteyenler ${yz(git)}, kararsızlar ${yz(N - kal - git)}.</p>${cubuk("hedef")}
-<h2>Gelişimin önündeki en büyük engel: ${engelAd}</h2>${cubuk("engel")}
-<h2>İK liderleri için üç öneri</h2>
-<div class="on"><h3>Aynı rolde güçlendirin: ${beceri}</h3><p><strong>İlk adım:</strong> Ekibin her ay tekrarladığı bir işi seçin ve bu beceriyi o iş üzerinde çalışın.<br><strong>Ölçü:</strong> Bu işi kendi başına yapanların oranı (bu ankette ${yz(B.yapan)}).</p></div>
-<div class="on"><h3>Yeni role geçiş yolu açın: ${alan}</h3><p><strong>İlk adım:</strong> İlgilenen bir kişiye o ekiple küçük bir proje görevi verin.<br><strong>Ölçü:</strong> Geçiş yoluna başlayan kişi sayısı.</p></div>
-<div class="on"><h3>${cozum}</h3><p><strong>İlk adım:</strong> ${adim}.<br><strong>Ölçü:</strong> Aynı engeli seçenlerin oranı (bu ankette ${yz(engel.n)}).</p></div></main>
-<section class="sen"><div class="in"><h2>Bu ay deneyebileceğiniz üç adım</h2><ol><li>Tablodaki yedi beceride kendinize 1 ile 5 arasında puan verin.</li><li>Hem kritik hem düşük puanlı bir beceri seçin, gerçek bir işte deneyin.</li><li>İhtiyacınız olan desteği yöneticinizle konuşun.</li></ol></div></section>
+<h2>Gelişimin önündeki en büyük engel: ${engelAd}</h2>${cubuk("engel")}</main>
 <footer class="in"><h2>Yöntem ve sınırlar</h2><p>Sonuçlar ${N} gönüllü katılımcının kendi beyanına dayanır, tüm sektörü temsil etmez.${N < 30 ? " Katılımcı sayısı 30'un altında olduğu için sonuçlar yalnızca eğilim olarak okunmalıdır." : ""} 10 kişiden küçük gruplar gösterilmez. Birden fazla seçim yapılan sorularda oranların toplamı %100'ü aşabilir. Yuvarlama nedeniyle toplamlarda küçük farklar olabilir.</p><p>Anketi yanıtlayan herkese teşekkür ederiz.</p></footer>`;
 }
 
@@ -108,9 +94,9 @@ h2{font-size:clamp(26px,5vw,36px);line-height:1.15;letter-spacing:-.02em;margin:
 i{display:flex;font-style:normal;height:18px}i b{background:#5DE3D3;height:100%;border-radius:0 4px 4px 0}i u{height:100%;border:1.5px solid #0A0A0A;border-left:0;border-radius:0 4px 4px 0}.bars strong,td{text-align:right;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:12px 0 12px 14px;vertical-align:bottom;border-bottom:1px solid #0A0A0A}th:first-child{text-align:left;padding-left:0;font-weight:500;line-height:1.3}thead th{font-size:14px;font-weight:600;line-height:1.3;text-align:right;width:104px}thead th:first-child{width:auto}th i{height:12px;margin-top:8px}
 .anh{font-size:15px;display:flex;flex-wrap:wrap;gap:6px 22px}.anh span{display:flex;gap:8px;align-items:center}.anh i{width:26px;height:12px}.anh b,.anh u{width:100%}
-.on{border-bottom:1px solid #0A0A0A;padding:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}.on p{margin:0}.on h3{margin:0}.sen{background:#0A0A0A;color:#fff;margin-top:64px;padding:8px 0 44px}.sen h2{margin-top:36px}li{margin-bottom:6px}footer{padding:0 0 56px}
-@media(max-width:640px){.uc,.iki,.on{grid-template-columns:1fr}.bars li{grid-template-columns:1fr 48px}.bars li span{grid-column:1/-1;margin-bottom:-6px}thead th{width:66px;font-size:12px}th,td{padding-left:8px}}
-@media print{.on,.uc,.bars,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+li{margin-bottom:6px}footer{padding:0 0 56px}
+@media(max-width:640px){.uc,.iki{grid-template-columns:1fr}.bars li{grid-template-columns:1fr 48px}.bars li span{grid-column:1/-1;margin-bottom:-6px}thead th{width:66px;font-size:12px}th,td{padding-left:8px}}
+@media print{.uc,.bars,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 [hidden]{display:none!important}
 .arac{background:#5DE3D3;padding:14px 0}.arac .in{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.arac strong{font-size:20px;margin-right:auto}
 .dg{font:inherit;font-weight:600;background:#0A0A0A;color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}

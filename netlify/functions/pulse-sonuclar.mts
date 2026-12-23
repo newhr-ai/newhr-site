@@ -83,8 +83,8 @@ export default async (req: Request, context: Context) => {
   const yorumlar = await oku<{ metin: string; izin: boolean }>("yorum");
   const n = yanitlar.length;
   const govde = rapor(anket, yanitlar);
-  return sayfa(`<div class="arac"><div class="in"><strong>${n} yanıt${canli ? "" : " (deneme)"}</strong><a class="dg" href="${YOL}?anket=${anket.kod}&amp;indir=excel">Excel'e indir</a>${govde ? `<button class="dg" type="button" onclick="print()">PDF olarak kaydet</button>` : ""}</div></div>
-${govde ?? `<main><h1>${kacis(anket.baslik[0])}</h1><p>Rapor ${EN_AZ} yanıttan sonra burada kendiliğinden oluşur.${n < EN_AZ ? ` ${EN_AZ - n} yanıt daha gerekiyor.` : ""}</p></main>`}
+  return sayfa(`<div class="arac"><div class="in"><strong>${n} yanıt${canli ? "" : " (deneme)"}${govde ? ", çalışma taslağı" : ""}</strong><a class="dg" href="${YOL}?anket=${anket.kod}&amp;indir=excel">Excel'e indir</a>${govde ? `<button class="dg" type="button" onclick="print()">PDF olarak kaydet</button>` : ""}</div></div>
+${govde ?? `<main><h1>${kacis(anket.baslik[0])}</h1><p>Rakamlar ${EN_AZ} yanıttan sonra burada görünür.${n < EN_AZ ? ` ${EN_AZ - n} yanıt daha gerekiyor.` : ""}</p></main>`}
 <section class="ic in"><h2>Yorumlar (${yorumlar.length})</h2><p>Bu bölüm yalnızca burada görünür, PDF'e eklenmez.</p>${yorumlar.map((y) => `<div class="yor"><p>${kacis(y.metin)}</p><p><strong>${y.izin ? "Paylaşılmasına izin verdi" : "Paylaşım izni yok"}</strong></p></div>`).join("")}<p style="height:40px"></p></section>`);
 };
 
