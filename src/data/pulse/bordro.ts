@@ -16,7 +16,7 @@ export const bordro: Anket = {
   kodEn: "payroll",
   donem: "2026-12",
   // "taslak": canlı sitede sayfa oluşmaz. "acik": yanıt alır. "kapali": yanıt almaz.
-  durum: "taslak",
+  durum: "acik",
   baslik: ["Bordro profesyonelleri ne öğreniyor, nereye yöneliyor?","What are payroll professionals learning, and where are they heading?"],
   giris: [
     [
